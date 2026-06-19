@@ -1,0 +1,1347 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Civilisation antique · 古代文明复习</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ground:#1d141a;
+  --ground-2:#251a21;
+  --parch:#efe6d2;
+  --parch-2:#e6d9bd;
+  --ink:#2c2018;
+  --ink-soft:#5a4636;
+  --tyrian:#7c2e54;
+  --tyrian-bright:#a8447a;
+  --bronze:#b6883e;
+  --bronze-soft:#cda86a;
+  --marble:#ece2cf;
+  --marble-dim:#b6a98f;
+  --line:#3a2a32;
+  --ex-bg:#e7ddd8;
+  --ex-border:#7c2e54;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"EB Garamond","Noto Sans SC",serif;
+  background:var(--ground);
+  color:var(--marble);
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+  padding-bottom:60px;
+}
+.zh{font-family:"Noto Sans SC",sans-serif;}
+
+/* ---------- Header ---------- */
+header{
+  background:
+    radial-gradient(120% 140% at 50% -20%, #311f29 0%, var(--ground) 60%);
+  border-bottom:2px solid var(--line);
+  padding:30px 18px 22px;
+  text-align:center;
+  position:relative;
+}
+header::after{
+  content:"S · P · Q · R";
+  display:block;
+  font-family:"Cinzel",serif;
+  letter-spacing:.5em;
+  font-size:.62rem;
+  color:var(--bronze);
+  margin-top:14px;
+  opacity:.85;
+  padding-left:.5em;
+}
+.eyebrow{
+  font-family:"Cinzel",serif;
+  font-size:.6rem;
+  letter-spacing:.42em;
+  color:var(--marble-dim);
+  text-transform:uppercase;
+  padding-left:.42em;
+}
+h1{
+  font-family:"Cinzel",serif;
+  font-weight:600;
+  font-size:1.55rem;
+  letter-spacing:.06em;
+  color:var(--marble);
+  margin:8px 0 4px;
+  line-height:1.2;
+}
+.subtitle{
+  font-family:"Noto Sans SC",sans-serif;
+  font-size:.92rem;
+  color:var(--bronze-soft);
+  letter-spacing:.05em;
+}
+
+/* ---------- Board tabs ---------- */
+.boards{
+  display:flex;
+  gap:10px;
+  max-width:760px;
+  margin:18px auto 0;
+  padding:0 14px;
+}
+.board-tab{
+  flex:1;
+  background:var(--ground-2);
+  border:1.5px solid var(--line);
+  border-radius:3px 3px 0 0;
+  padding:13px 8px 11px;
+  cursor:pointer;
+  text-align:center;
+  transition:.22s;
+  border-bottom:3px solid transparent;
+}
+.board-tab:hover{background:#2c1f27;}
+.board-tab .bt-num{
+  font-family:"Cinzel",serif;
+  font-size:.8rem;
+  color:var(--bronze);
+  letter-spacing:.1em;
+}
+.board-tab .bt-fr{
+  font-family:"Cinzel",serif;
+  font-size:.82rem;
+  color:var(--marble-dim);
+  letter-spacing:.04em;
+  margin-top:3px;
+  line-height:1.25;
+}
+.board-tab .bt-zh{
+  font-family:"Noto Sans SC",sans-serif;
+  font-size:.78rem;
+  color:var(--marble-dim);
+  margin-top:2px;
+}
+.board-tab.active{
+  background:var(--tyrian);
+  border-color:var(--tyrian-bright);
+  border-bottom-color:var(--bronze);
+}
+.board-tab.active .bt-num,
+.board-tab.active .bt-fr,
+.board-tab.active .bt-zh{color:#fbf3e6;}
+
+/* ---------- Section chips ---------- */
+.chips-wrap{
+  background:var(--ground-2);
+  border-bottom:1px solid var(--line);
+  position:sticky;
+  top:0;
+  z-index:20;
+}
+.chips{
+  display:flex;
+  gap:8px;
+  overflow-x:auto;
+  padding:11px 14px;
+  max-width:980px;
+  margin:0 auto;
+  scrollbar-width:thin;
+  scrollbar-color:var(--line) transparent;
+}
+.chips::-webkit-scrollbar{height:5px}
+.chips::-webkit-scrollbar-thumb{background:var(--line);border-radius:3px}
+.chip{
+  flex:0 0 auto;
+  background:transparent;
+  border:1px solid var(--line);
+  color:var(--marble-dim);
+  border-radius:20px;
+  padding:6px 14px;
+  font-family:"Noto Sans SC",sans-serif;
+  font-size:.8rem;
+  cursor:pointer;
+  white-space:nowrap;
+  transition:.18s;
+  display:flex;
+  align-items:center;
+  gap:7px;
+}
+.chip .rn{font-family:"Cinzel",serif;color:var(--bronze);font-size:.72rem}
+.chip:hover{border-color:var(--bronze);color:var(--marble)}
+.chip.active{background:var(--bronze);color:#1d141a;border-color:var(--bronze)}
+.chip.active .rn{color:#1d141a}
+
+/* ---------- Content ---------- */
+main{max-width:760px;margin:0 auto;padding:22px 14px 0}
+.section-head{
+  display:flex;
+  align-items:baseline;
+  gap:14px;
+  margin:14px 2px 18px;
+  padding-bottom:10px;
+  border-bottom:1px solid var(--line);
+}
+.section-head .rn{
+  font-family:"Cinzel",serif;
+  font-size:1.6rem;
+  color:var(--tyrian-bright);
+  font-weight:600;
+}
+.section-head .t-fr{font-family:"Cinzel",serif;font-size:1.05rem;color:var(--marble);letter-spacing:.03em}
+.section-head .t-zh{font-family:"Noto Sans SC",sans-serif;font-size:.85rem;color:var(--bronze-soft);margin-top:2px}
+
+/* card */
+.card{
+  background:var(--parch);
+  color:var(--ink);
+  border-radius:5px;
+  padding:18px 18px 16px;
+  margin-bottom:16px;
+  box-shadow:0 1px 0 #00000040, inset 0 0 0 1px #00000010;
+  border-left:4px solid var(--tyrian);
+  animation:rise .4s ease both;
+}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.card h3{
+  font-family:"Cinzel",serif;
+  font-size:1.02rem;
+  color:var(--tyrian);
+  letter-spacing:.02em;
+  margin-bottom:2px;
+  line-height:1.25;
+}
+.card .h-zh{
+  font-family:"Noto Sans SC",sans-serif;
+  font-weight:700;
+  font-size:.92rem;
+  color:var(--ink);
+  margin-bottom:12px;
+}
+.card .h-zh::before{content:"· ";color:var(--bronze)}
+
+.block{margin:10px 0}
+.fr{font-family:"EB Garamond",serif;font-size:1.02rem;color:var(--ink);}
+.tr{font-family:"Noto Sans SC",sans-serif;font-size:.88rem;color:var(--ink-soft);margin-top:2px;}
+.def{
+  background:#00000008;
+  border-left:2px solid var(--bronze);
+  padding:8px 12px;
+  border-radius:0 4px 4px 0;
+}
+
+ul.pts{list-style:none;margin:6px 0}
+ul.pts>li{
+  padding:8px 0 8px 16px;
+  position:relative;
+  border-bottom:1px dotted #00000018;
+}
+ul.pts>li:last-child{border-bottom:none}
+ul.pts>li::before{
+  content:"";
+  position:absolute;left:0;top:15px;
+  width:6px;height:6px;
+  background:var(--tyrian);
+  transform:rotate(45deg);
+}
+.term{font-weight:600;color:var(--tyrian)}
+
+.example{
+  background:var(--ex-bg);
+  border:1px solid #00000015;
+  border-left:3px solid var(--ex-border);
+  border-radius:0 4px 4px 0;
+  padding:9px 12px;
+  margin:9px 0;
+}
+.example .ex-lab{
+  font-family:"Cinzel",serif;
+  font-size:.62rem;
+  letter-spacing:.18em;
+  color:var(--tyrian);
+  text-transform:uppercase;
+  display:block;margin-bottom:4px;
+}
+.example .fr{font-style:italic;font-size:1rem}
+
+/* dates */
+.dates{display:flex;flex-direction:column;gap:0}
+.date-row{
+  display:flex;gap:12px;align-items:baseline;
+  padding:9px 0;border-bottom:1px solid #00000015;
+}
+.date-row:last-child{border-bottom:none}
+.date-row .d{
+  font-family:"Cinzel",serif;font-weight:700;
+  color:var(--tyrian);font-size:.92rem;
+  flex:0 0 92px;text-align:right;
+}
+.date-row .dc .fr{font-size:.98rem}
+.date-row.key .d{color:#fff;background:var(--tyrian);border-radius:3px;padding:2px 6px;flex-basis:auto}
+.keynote{
+  background:var(--tyrian);
+  color:#fbf3e6;
+  border-radius:4px;
+  padding:10px 14px;
+  font-family:"Noto Sans SC",sans-serif;
+  font-size:.85rem;
+  margin-bottom:14px;
+  letter-spacing:.02em;
+}
+.keynote b{color:var(--bronze-soft)}
+
+/* table */
+.tbl{width:100%;border-collapse:collapse;margin:8px 0;font-size:.9rem}
+.tbl th,.tbl td{border:1px solid #00000020;padding:7px 9px;text-align:left;vertical-align:top}
+.tbl th{background:var(--tyrian);color:#fbf3e6;font-family:"Cinzel",serif;font-weight:500;font-size:.8rem}
+.tbl td .la{font-style:italic;color:var(--tyrian);font-weight:600}
+.tbl td .zh{font-size:.82rem;color:var(--ink-soft)}
+.tbl tr:nth-child(even) td{background:#00000008}
+
+footer{
+  text-align:center;
+  font-family:"Cinzel",serif;
+  font-size:.6rem;
+  letter-spacing:.3em;
+  color:var(--marble-dim);
+  margin-top:30px;
+  padding:0 14px;
+}
+@media(max-width:560px){
+  h1{font-size:1.25rem}
+  .board-tab .bt-fr{font-size:.72rem}
+  .section-head .t-fr{font-size:.92rem}
+  .date-row .d{flex-basis:74px;font-size:.84rem}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">Examen · 16 février</div>
+  <h1>Civilisation Antique</h1>
+  <div class="subtitle">古代文明复习 · 中法对照 · 拉丁语与罗马史</div>
+</header>
+
+<div class="boards" id="boards"></div>
+<div class="chips-wrap"><div class="chips" id="chips"></div></div>
+<main id="main"></main>
+<footer>FELICITER · 祝你考试顺利</footer>
+
+<script>
+/* =======================================================================
+   DATA — two boards, each with sections, each section with cards
+   ======================================================================= */
+const DATA = [
+{
+  id:"langue",
+  num:"I",
+  fr:"Langue & Littérature",
+  zh:"拉丁语言与文学",
+  sections:[
+    /* ---------- 1. Natures et fonctions ---------- */
+    {
+      num:"I", titleFr:"Natures & fonctions", titleZh:"词性与句法功能（总论）",
+      cards:[
+        {
+          titleFr:"Analyser : ana + luo",
+          titleZh:"什么是「分析」",
+          blocks:[
+            {type:"def", fr:"« Analyser » vient du grec ana (de bout en bout) + luo (décortiquer) : on découpe la phrase entièrement.",
+             zh:"「分析」(analyser) 源于希腊语 ana（从头到尾）+ luo（拆解）：把句子彻底拆开来看。"},
+            {type:"points", items:[
+              {fr:"<span class='term'>Analyse logique</span> : porte sur les propositions — leur nature, leur fonction, et les liens entre elles.",
+               zh:"<span class='term'>逻辑分析</span>：研究「分句/命题」——它们的性质、功能，以及彼此之间的关系。"},
+              {fr:"<span class='term'>Analyse grammaticale</span> : porte sur le mot — sa nature (son identité) et sa fonction (son rôle dans la phrase).",
+               zh:"<span class='term'>语法分析</span>：研究「单词」——它的性质（身份）和功能（在句中的角色）。"}
+            ]},
+            {type:"def", fr:"Principe clé : en latin et en grec, les mots portent leur fonction dans leur terminaison. Nom = radical (le sens) + terminaison (la fonction).",
+             zh:"关键原则：拉丁语和希腊语中，单词通过<b>词尾</b>表明自己的功能。名词 = 词根（表意义）+ 词尾（表功能）。"},
+            {type:"example", label:"Exemple", fr:"ros- (radical = « rose ») + -am (terminaison) → rosam = COD.",
+             zh:"ros-（词根=「玫瑰」）+ -am（词尾）→ rosam = 直接宾语 (COD)。"}
+          ]
+        },
+        {
+          titleFr:"Natures de mots & propositions",
+          titleZh:"词性 与 分句类型",
+          blocks:[
+            {type:"points", items:[
+              {fr:"<span class='term'>Natures</span> : nom, adjectif (qualificatif / numéral), pronom, adjectifs pronominaux (possessif, démonstratif, indéfini, interrogatif, relatif), adverbe, conjonction (coordination / subordination), préposition.",
+               zh:"<span class='term'>词性</span>：名词、形容词（性质形容词/数词）、代词、代词性形容词（物主、指示、不定、疑问、关系）、副词、连词（并列/从属）、介词。"},
+              {fr:"<span class='term'>Propositions indépendantes</span> : se suffisent à elles-mêmes.",
+               zh:"<span class='term'>独立分句</span>：自成一体，不依赖其他分句。"},
+              {fr:"<span class='term'>Principale + subordonnée</span> : la subordonnée dépend de la principale. Elle peut être avec subordonnant (conjonctive complétive ; circonstancielle) ou sans subordonnant (infinitive, interrogative, participiale).",
+               zh:"<span class='term'>主句 + 从句</span>：从句依附主句。可以「带从属连词」（补足语从句；状语从句）或「不带从属连词」（不定式句、疑问句、分词句）。"}
+            ]},
+            {type:"def", fr:"Circonstancielles : temps, cause, but, conséquence, concession, condition, comparaison.",
+             zh:"状语从句的类型：时间、原因、目的、结果、让步、条件、比较。"}
+          ]
+        }
+      ]
+    },
+    /* ---------- 2. Fonctions du nom ---------- */
+    {
+      num:"II", titleFr:"Fonctions du nom", titleZh:"名词的功能",
+      cards:[
+        {
+          titleFr:"Fonctions de base (liées au verbe)",
+          titleZh:"基本功能（与动词相关）",
+          blocks:[
+            {type:"points", items:[
+              {fr:"<span class='term'>Sujet</span> : l'être ou la chose qui fait/subit l'action → <span class='term'>nominatif</span>.",
+               zh:"<span class='term'>主语</span>：执行或承受动作的人/物 → 主格 (nominatif)。"},
+              {fr:"<span class='term'>COD</span> (sans préposition) → <span class='term'>accusatif</span> ; <span class='term'>COI</span> (avec préposition).",
+               zh:"<span class='term'>直接宾语 COD</span>（无介词）→ 宾格 (accusatif)；<span class='term'>间接宾语 COI</span>（有介词）。"},
+              {fr:"<span class='term'>Attribut du sujet</span> (via verbe d'état) → nominatif ; <span class='term'>attribut du COD</span> → accusatif.",
+               zh:"<span class='term'>主语表语</span>（通过系动词）→ 主格；<span class='term'>宾语表语</span> → 宾格。"},
+              {fr:"<span class='term'>Complément d'attribution</span> (la personne visée) → <span class='term'>datif</span>.",
+               zh:"<span class='term'>受益/对象补语</span>（动作所指向的人）→ 与格 (datif)。"},
+              {fr:"<span class='term'>Complément d'agent</span> (du passif) : animé = a/ab + ablatif ; inanimé = ablatif seul.",
+               zh:"<span class='term'>施动者补语</span>（被动句）：有生命 = a/ab + 夺格；无生命 = 单独夺格。"}
+            ]},
+            {type:"example", label:"Attributs", fr:"« Il est né empereur » (attribut du sujet) · « Nous nommons Paul directeur » (Paul = COD, directeur = attribut du COD).",
+             zh:"「他生来就是皇帝」(主语表语) · 「我们任命保罗为主任」(Paul=直接宾语，directeur=宾语表语)。"},
+            {type:"example", label:"Agent", fr:"« Tu seras grondé par ton père » → par ton père = complément d'agent (animé → a/ab + ablatif).",
+             zh:"「你会被你父亲责骂」→ par ton père = 施动者补语（有生命 → a/ab + 夺格）。"}
+          ]
+        },
+        {
+          titleFr:"Compléments circonstanciels (CC)",
+          titleZh:"状语补语 (CC)",
+          blocks:[
+            {type:"points", items:[
+              {fr:"<span class='term'>CC de lieu</span> : où l'on est (in + ablatif) · où l'on va (in + acc.) · d'où l'on vient (e/ex + abl.) · par où l'on passe (per + acc.).",
+               zh:"<span class='term'>地点状语</span>：所在地 (in+夺格) · 去往地 (in+宾格) · 来自地 (e/ex+夺格) · 经过地 (per+宾格)。"},
+              {fr:"<span class='term'>CC de temps</span> : date = quand (ablatif) · durée = combien de temps (accusatif).",
+               zh:"<span class='term'>时间状语</span>：日期/何时（夺格）· 持续时间（宾格）。"},
+              {fr:"<span class='term'>CC de manière vs moyen</span> : manière = abstrait ; moyen = concret.",
+               zh:"<span class='term'>方式 vs 手段</span>：方式 = 抽象；手段 = 具体（工具）。"},
+              {fr:"Autres : cause, but, accompagnement (animé), comparaison, quantité, condition, concession…",
+               zh:"其他：原因、目的、伴随（有生命）、比较、数量、条件、让步……"}
+            ]},
+            {type:"example", label:"Lieu de passage", fr:"« J'ai traversé la Seine par le pont de Bercy » → le moyen de passage (« Bercy ») se met à l'ablatif.",
+             zh:"「我经由贝尔西桥过塞纳河」→ 通过的「桥/路」(Bercy) 用夺格。"},
+            {type:"example", label:"Comparaison elliptique", fr:"« Je te parle en ami » = « comme un ami parle » (subordonnée comparative sous-entendue).",
+             zh:"「我以朋友身份和你说话」= 「就像朋友说话那样」（省略的比较从句）。"}
+          ]
+        },
+        {
+          titleFr:"Fonctions indépendantes du verbe",
+          titleZh:"不依赖动词的功能",
+          blocks:[
+            {type:"points", items:[
+              {fr:"<span class='term'>Complément du nom</span> : la possession → <span class='term'>génitif</span>.",
+               zh:"<span class='term'>名词补语</span>：表所属 → 属格 (génitif)。"},
+              {fr:"<span class='term'>Apostrophe</span> (interpeller) → <span class='term'>vocatif</span>.",
+               zh:"<span class='term'>呼语</span>（呼唤某人）→ 呼格 (vocatif)。"},
+              {fr:"<span class='term'>Apposition</span> : séparée par une virgule (« Le poète Victor Hugo »).",
+               zh:"<span class='term'>同位语</span>：用逗号隔开（「诗人雨果」）。"}
+            ]},
+            {type:"example", label:"Piège génitif", fr:"« le travail du graveur » (graveur = sujet : il grave) ≠ « le travail du cuivre » (cuivre = objet : on le travaille).",
+             zh:"陷阱：「雕刻师的工作」(雕刻师=主体，他在刻) ≠ 「铜的加工」(铜=客体，被加工)。"},
+            {type:"example", label:"Apposition vs CdN", fr:"« la ville de Paris » = apposition (« de » explétif, sans fonction) ≠ « les rues de Paris » = complément du nom.",
+             zh:"「巴黎城」= 同位语（de 是赘词，无功能）≠ 「巴黎的街道」= 名词补语。"}
+          ]
+        }
+      ]
+    },
+    /* ---------- 3. Les cas ---------- */
+    {
+      num:"III", titleFr:"Les six cas latins", titleZh:"拉丁语六格",
+      cards:[
+        {
+          titleFr:"Système des cas",
+          titleZh:"格的系统",
+          blocks:[
+            {type:"def", fr:"Le latin a 6 cas, le grec en a 5. Chaque cas correspond à une ou plusieurs fonctions.",
+             zh:"拉丁语有 <b>6 个格</b>，希腊语有 5 个。每个格对应一种或多种句法功能。"},
+            {type:"table", head:["Cas 格","Fonction principale 主要功能"], rows:[
+              ["<span class='la'>Nominatif</span> 主格","Sujet / attribut du sujet　主语 / 主语表语"],
+              ["<span class='la'>Vocatif</span> 呼格","Apostrophe　呼语（呼唤）"],
+              ["<span class='la'>Accusatif</span> 宾格","COD / attribut du COD / CC lieu (où l'on va, +in) / durée　直接宾语、宾语表语、去往地、持续时间"],
+              ["<span class='la'>Génitif</span> 属格","Complément du nom (possession), qualité　名词补语（所属）、性质"],
+              ["<span class='la'>Datif</span> 与格","Complément d'attribution, d'intérêt　受益/对象补语"],
+              ["<span class='la'>Ablatif</span> 夺格","Moyen, manière, cause, lieu (où l'on est/d'où l'on vient), date, agent inanimé　手段、方式、原因、所在地/来源、日期、无生命施动者"]
+            ]},
+            {type:"example", label:"Datif", fr:"« J'ai acheté des bonbons pour mon neveu » → mon neveu = datif (complément d'intérêt).",
+             zh:"「我给侄子买了糖」→ mon neveu = 与格（受益补语）。"}
+          ]
+        }
+      ]
+    },
+    /* ---------- 4. Déclinaison ---------- */
+    {
+      num:"IV", titleFr:"1ʳᵉ déclinaison : rosa", titleZh:"第一变格法：rosa",
+      cards:[
+        {
+          titleFr:"La rose, modèle féminin",
+          titleZh:"「玫瑰」——阴性范式",
+          blocks:[
+            {type:"def", fr:"On cite un nom par : nominatif singulier, génitif singulier → rosa, rosae. La terminaison -ae au génitif indique la 1ʳᵉ déclinaison (mots surtout féminins).",
+             zh:"名词的标准引用方式：单数主格 + 单数属格 → <b>rosa, rosae</b>。属格词尾 -ae 表明属于第一变格法（多为阴性词）。"},
+            {type:"def", fr:"Radical : ros- · Terminaisons : -a, -ae…",
+             zh:"词根：ros- · 词尾：-a, -ae……"},
+            {type:"table", head:["Cas 格","Singulier 单数","Pluriel 复数"], rows:[
+              ["Nominatif 主格","rosa","rosae"],
+              ["Vocatif 呼格","rosa","rosae"],
+              ["Accusatif 宾格","rosam","rosas"],
+              ["Génitif 属格","rosae","rosarum"],
+              ["Datif 与格","rosae","rosis"],
+              ["Ablatif 夺格","rosa","rosis"]
+            ]}
+          ]
+        }
+      ]
+    },
+    /* ---------- 5. Métrique ---------- */
+    {
+      num:"V", titleFr:"La métrique", titleZh:"格律",
+      cards:[
+        {
+          titleFr:"Le rythme latin",
+          titleZh:"拉丁诗的节奏",
+          blocks:[
+            {type:"def", fr:"La poésie latine repose sur un rythme (alternance de syllabes longues et brèves) et non sur le nombre de syllabes comme en français.",
+             zh:"拉丁诗建立在<b>节奏</b>上（长短音节交替），而不像法语诗那样靠数音节。"},
+            {type:"points", items:[
+              {fr:"<span class='term'>Hexamètre dactylique</span> : le vers de l'épopée (Homère, Virgile). Le vers « noble ».",
+               zh:"<span class='term'>扬抑抑六步格</span>：史诗的诗行（荷马、维吉尔），是「高贵」的诗体。"},
+              {fr:"<span class='term'>Distique élégiaque</span> : alternance d'un hexamètre (vers long) et d'un pentamètre (vers court). Vers de l'élégie, souvent amoureuse, avec un effet de « boitement ».",
+               zh:"<span class='term'>哀歌双行体</span>：一个六步格（长行）+ 一个五步格（短行）交替。哀歌（常为爱情主题）的诗体，有一种「跛行」的效果。"}
+            ]},
+            {type:"example", label:"Plaisanterie d'Ovide", fr:"Ovide plaisante : Cupidon lui aurait « tiré une flèche dans le pied » pour le forcer à écrire en distiques (un vers boiteux).",
+             zh:"奥维德的玩笑：丘比特「朝他脚上射了一箭」，逼他用「跛脚的」双行体写诗。"}
+          ]
+        },
+        {
+          titleFr:"L'École d'Alexandrie",
+          titleZh:"亚历山大学派",
+          blocks:[
+            {type:"def", fr:"Mouvement intellectuel qui définit 4 critères de la « poésie savante », repris par les Romains :",
+             zh:"一个知识分子运动，确立了「博学诗」的 4 条标准，被罗马人继承："},
+            {type:"points", items:[
+              {fr:"1. <span class='term'>La brièveté</span> (formes courtes, « épopée miniature »).", zh:"1. <span class='term'>简短</span>（短小形式，「微型史诗」）。"},
+              {fr:"2. <span class='term'>La virtuosité verbale</span> (style complexe, destiné à une élite).", zh:"2. <span class='term'>语言技巧</span>（复杂文风，面向精英）。"},
+              {fr:"3. <span class='term'>L'encyclopédisme</span> (étalage de savoir mythologique ou scientifique).", zh:"3. <span class='term'>百科性</span>（炫耀神话或科学知识）。"},
+              {fr:"4. <span class='term'>La thématique amoureuse</span>.", zh:"4. <span class='term'>爱情主题</span>。"}
+            ]}
+          ]
+        }
+      ]
+    },
+    /* ---------- 6. Genre épistolaire ---------- */
+    {
+      num:"VI", titleFr:"Le genre épistolaire", titleZh:"书信体裁",
+      cards:[
+        {
+          titleFr:"La lettre en prose",
+          titleZh:"散文书信",
+          blocks:[
+            {type:"def", fr:"Une lettre implique une distance (géographique et temporelle) et une relation de complicité. Formule d'ouverture à la 3ᵉ personne (« Cicéron donne son salut à Atticus »).",
+             zh:"书信意味着（地理与时间上的）<b>距离</b>，以及一种<b>默契</b>关系。开头用第三人称套语（「西塞罗向阿提库斯致意」）。"},
+            {type:"points", items:[
+              {fr:"<span class='term'>Cicéron</span> : lettres réelles.", zh:"<span class='term'>西塞罗</span>：真实的书信。"},
+              {fr:"<span class='term'>Sénèque</span> : lettres philosophiques.", zh:"<span class='term'>塞内卡</span>：哲学书信。"},
+              {fr:"<span class='term'>Pline le Jeune</span> : lettres retravaillées à des fins littéraires.", zh:"<span class='term'>小普林尼</span>：为文学目的而精心打磨的书信。"}
+            ]}
+          ]
+        },
+        {
+          titleFr:"La lettre en vers",
+          titleZh:"诗体书信",
+          blocks:[
+            {type:"def", fr:"Souvent fictive (ex. les Héroïdes d'Ovide). Trois concepts transversaux à retenir pour l'examen :",
+             zh:"常为虚构（如奥维德的《女杰书简》）。考试要记住三个贯穿性概念："},
+            {type:"points", items:[
+              {fr:"<span class='term'>La variation</span> : reprendre des codes établis (épopée, élégie) pour les modifier et créer du neuf (ex. traiter un sujet de guerre sur un ton amoureux).",
+               zh:"<span class='term'>变奏 (variation)</span>：借用既有的程式（史诗、哀歌）加以改造，创造新意（如用爱情语调处理战争题材）。这是该文学的核心原则。"},
+              {fr:"<span class='term'>La matérialité</span> : la lettre comme objet physique (le papier, l'encre, les larmes qui effacent l'écriture).",
+               zh:"<span class='term'>物质性 (matérialité)</span>：书信作为实物（纸张、墨水、泪水冲掉了字迹）。"},
+              {fr:"<span class='term'>La réflexivité</span> : la poésie qui parle d'elle-même, de ses outils et de ses effets sur le lecteur.",
+               zh:"<span class='term'>自反性 (réflexivité)</span>：诗谈论诗自身、谈论它的工具及对读者的效果。"}
+            ]}
+          ]
+        }
+      ]
+    },
+    /* ---------- 7. Analyses littéraires ---------- */
+    {
+      num:"VII", titleFr:"Les lettres analysées", titleZh:"课上分析的书信",
+      cards:[
+        {
+          titleFr:"1 · Horace, Épîtres I, 20 — la lettre au livre",
+          titleZh:"贺拉斯《书信集》I,20——写给自己书的信",
+          blocks:[
+            {type:"def", fr:"Pièce qui clôt le 1ᵉʳ recueil. Horace s'adresse à son propre livre (personnification), créant un dédoublement auteur / œuvre.",
+             zh:"第一部诗集的收尾之作。贺拉斯对自己的<b>书</b>说话（拟人），制造出作者与作品的「分身」。"},
+            {type:"points", items:[
+              {fr:"<span class='term'>Comique / ambiguïté sexuelle</span> : la publication est assimilée à la prostitution. Le livre veut « s'exhiber », il est « poli à la pierre ponce » (comme un corps épilé), « manié par les mains du vulgaire ».",
+               zh:"<span class='term'>喜剧性 / 性暗示</span>：把「出版」比作「卖身」。书想「抛头露面」，被「浮石磨光」（像被脱毛的身体），「被庸众之手抚弄」。"},
+              {fr:"<span class='term'>Crainte de l'oubli</span> : une fois le public lassé, le livre finira par apprendre l'alphabet aux enfants en banlieue — une dégradation.",
+               zh:"<span class='term'>对被遗忘的恐惧</span>：等公众厌倦了，书最终会沦落到郊区教小孩识字——一种贬值。"},
+              {fr:"<span class='term'>La sphragis</span> (signature) : Horace donne son portrait (petit, grisonnant, aimant le soleil) et sa date de naissance, de façon précise mais détournée.",
+               zh:"<span class='term'>签名 (sphragis)</span>：贺拉斯给出自画像（矮小、头发花白、喜欢晒太阳）和出生日期，精确却又拐弯抹角。"}
+            ]}
+          ]
+        },
+        {
+          titleFr:"2 · Properce, Élégies IV, 3 — Aréthuse à Licotas",
+          titleZh:"普罗佩提乌斯《哀歌》IV,3——阿瑞图莎致利科塔斯",
+          blocks:[
+            {type:"def", fr:"Lettre fictive d'une épouse à son mari parti à la guerre. Properce écrit en distiques élégiaques (après avoir chanté « Cynthie »).",
+             zh:"一位妻子写给出征丈夫的虚构书信。普罗佩提乌斯用哀歌双行体写作（此前歌咏过「辛西娅」）。"},
+            {type:"points", items:[
+              {fr:"<span class='term'>Redéfinition du héros épique</span> : Licotas est à la guerre (thème épique) mais décrit en héros élégiaque — délicat, mains « peu faites pour la guerre ».",
+               zh:"<span class='term'>对史诗英雄的重新定义</span>：利科塔斯身在战场（史诗题材），却被描绘成哀歌式英雄——纤弱，双手「不适合打仗」。"},
+              {fr:"<span class='term'>Mariage & fidélité</span> : contrairement à l'élégie classique (amours interdites), ce texte valorise le mariage. La « lance pure » réclamée = métaphore de la fidélité conjugale.",
+               zh:"<span class='term'>婚姻与忠贞</span>：与传统哀歌（禁忌之爱）不同，本文推崇婚姻。她要求的「纯洁的长矛」= 婚姻忠贞的隐喻。"},
+              {fr:"<span class='term'>Discours fragmenté</span> : le plan passe sans transition d'un reproche à une description, mimant le désarroi de la femme qui attend. Larmes qui effacent l'encre.",
+               zh:"<span class='term'>破碎的话语</span>：行文毫无过渡地从责备跳到描写，模仿等待中妇人的慌乱。泪水冲掉了墨迹。"}
+            ]}
+          ]
+        },
+        {
+          titleFr:"3 · Ovide, Héroïdes 3 — Briséis à Achille",
+          titleZh:"奥维德《女杰书简》3——布里塞伊斯致阿喀琉斯",
+          blocks:[
+            {type:"def", fr:"Lettre fictive où Ovide fait parler Briséis, la captive d'Achille dans l'Iliade. Réécriture (intertextualité) de deux moments d'Homère : l'enlèvement (chant 1) et l'ambassade (chant 9).",
+             zh:"虚构书信，奥维德让《伊利亚特》中阿喀琉斯的女俘<b>布里塞伊斯</b>开口说话。改写（互文）荷马的两个场景：被掳（第一卷）与使团劝说（第九卷）。"},
+            {type:"points", items:[
+              {fr:"<span class='term'>La voix de la captive</span> : « barbare » dont la main a du mal à tracer des lettres grecques. L'amour est vécu comme un esclavage (servitium amoris). Ses larmes tachent le papier.",
+               zh:"<span class='term'>女俘的声音</span>：一个「蛮族女子」，手难以写出希腊字母。爱情被体验为<b>奴役 (servitium amoris)</b>。泪水在纸上留下污渍。"},
+              {fr:"<span class='term'>Réécriture de l'épopée</span> : un « objet » (butin de guerre) devient une héroïne dotée de sentiments.",
+               zh:"<span class='term'>对史诗的改写</span>：把一个「物品」（战利品）变成有情感的女主角。"},
+              {fr:"<span class='term'>Ironie sur Achille</span> : elle lui reproche sa « colère lente » — ironique, car le sujet de l'Iliade est précisément la colère bouillante d'Achille. Achille devient un homme aux mains « trop délicates » pour la guerre : le combat pour la gloire (kleos) cède au combat pour l'amour.",
+               zh:"<span class='term'>对阿喀琉斯的反讽</span>：她责怪他「愤怒太慢」——极具反讽，因为《伊利亚特》的主题正是阿喀琉斯<b>暴烈而迅速</b>的愤怒。阿喀琉斯被写成双手「太纤弱」不宜作战的人：为荣誉 (kleos) 而战让位于为爱情而战。"}
+            ]},
+            {type:"example", label:"Le héros qui pleure", fr:"Dans l'Antiquité, les larmes d'un héros (comme Achille) ne sont pas un signe de faiblesse ou de féminité : elles font partie de la virilité héroïque.",
+             zh:"在古代，英雄（如阿喀琉斯）流泪并非软弱或女性化的标志：它属于英雄阳刚气质的一部分。"}
+          ]
+        },
+        {
+          titleFr:"4 · Ovide, Tristes I, 1 — le livre en deuil",
+          titleZh:"奥维德《哀怨集》I,1——服丧的书",
+          blocks:[
+            {type:"def", fr:"Écrit depuis l'exil à Tomes (8 ap. J.-C.). L'exil est vécu comme une mort politique et sociale.",
+             zh:"写于流放地<b>托弥斯</b>（公元 8 年）。流放被体验为政治与社会意义上的「死亡」。"},
+            {type:"points", items:[
+              {fr:"<span class='term'>Le livre comme double</span> : Ovide envoie son livre à Rome car lui n'a plus le droit d'y aller. Le livre est son substitut, son « enfant », et joue le rôle d'avocat pour obtenir la clémence d'Auguste.",
+               zh:"<span class='term'>书作为分身</span>：奥维德把书送回罗马，因为他本人已无权回去。书是他的替身、他的「孩子」，并充当「辩护律师」以求奥古斯都开恩。"},
+              {fr:"<span class='term'>Esthétique du deuil</span> : le livre ne doit pas être beau — ni poli à la pierre ponce, mais « hirsute », au front noirci de cendre, en habits sombres : il porte le deuil de son auteur (qui ne se rase plus).",
+               zh:"<span class='term'>服丧美学</span>：书不该漂亮——不磨光，而是「蓬乱」，封面用灰染黑、着深色，为作者服丧（作者也不再刮胡子）。"},
+              {fr:"<span class='term'>Inversion du paysage — locus horridus</span> : Ovide invente le « lieu affreux » (opposé du locus amoenus, le lieu agréable). Tomes = hiver éternel, sans fleurs ni oiseaux. C'est une reconstruction poétique, pas une réalité géographique.",
+               zh:"<span class='term'>风景的倒置——locus horridus</span>：奥维德发明了「可怖之地」（与传统的 locus amoenus「宜人之地」相对）。托弥斯=永恒寒冬，无花无鸟。这是诗意的重构，而非地理真实。"}
+            ]},
+            {type:"example", label:"Défense de l'œuvre", fr:"La poésie exige le calme (otium) ; or Ovide est secoué par les tempêtes et la peur de la mort — ce qui justifie la moindre qualité de ses vers d'exil.",
+             zh:"诗歌需要宁静 (otium)；而奥维德饱受风暴与死亡恐惧的折磨——以此为流放期诗作质量下降辩解。"}
+          ]
+        },
+        {
+          titleFr:"5 · Ausone, Lettre à Paulin de Nole",
+          titleZh:"奥索尼乌斯 致 诺拉的保利努斯",
+          blocks:[
+            {type:"def", fr:"Correspondance réelle du IVᵉ siècle entre un maître (Ausone, professeur à Bordeaux, culture classique) et son élève (Paulin, riche aristocrate converti au christianisme radical, qui a vendu tous ses biens).",
+             zh:"公元 4 世纪的真实通信：老师（<b>奥索尼乌斯</b>，波尔多教授，古典文化代表）与学生（<b>保利努斯</b>，皈依激进基督教、变卖全部家产的富有贵族）。"},
+            {type:"points", items:[
+              {fr:"<span class='term'>Le reproche du silence</span> : Paulin ne répond plus. Ausone le vit comme une rupture des officia (devoirs de sociabilité de l'élite). Ne pas répondre à un salut = rupture grave de l'humanité et du lien social.",
+               zh:"<span class='term'>对沉默的责备</span>：保利努斯不再回信。奥索尼乌斯视之为对 <b>officia</b>（精英社交义务）的破坏。不回应问候 = 对人性与社会纽带的严重背弃。"},
+              {fr:"<span class='term'>Le catalogue de la nature</span> : Ausone énumère tout ce qui « répond » dans l'univers (rochers en écho, fleuves, animaux, bois) pour montrer que le silence de Paulin est contre-nature.",
+               zh:"<span class='term'>自然的清单（目录）</span>：奥索尼乌斯列举宇宙中一切会「回应」之物（回声的岩石、河流、动物、树林），以证明保利努斯的沉默有悖自然。"},
+              {fr:"<span class='term'>La communauté des lettrés</span> : il glisse des emprunts non signalés à Virgile et Horace pour rappeler à Paulin leur monde culturel commun, espérant le ramener à ses anciennes amours littéraires.",
+               zh:"<span class='term'>文人共同体</span>：他暗中引用维吉尔与贺拉斯（不加标注），提醒保利努斯他们共属同一文化世界，盼他重拾旧日的文学之爱。"}
+            ]}
+          ]
+        }
+      ]
+    }
+  ]
+},
+/* ======================= BOARD 2: HISTORY ======================= */
+{
+  id:"histoire",
+  num:"II",
+  fr:"Histoire & Civilisation",
+  zh:"罗马历史与文明",
+  sections:[
+    /* ---------- 1. Périodes & dates ---------- */
+    {
+      num:"I", titleFr:"Trois périodes & dates clés", titleZh:"三大时期 与 关键日期",
+      cards:[
+        {
+          titleFr:"Dates à retenir absolument",
+          titleZh:"必背日期",
+          blocks:[
+            {type:"keynote", html:"⚑ Dates impératives pour le quiz : <b>753 · 509 · 31 · 27 · 476</b> &nbsp;|&nbsp; 测验必背：罗马建城、共和肇始、阿克提乌姆、奥古斯都受号、西罗马灭亡。"},
+            {type:"dates", items:[
+              {date:"753 av.", key:true, fr:"Fondation de Rome (21 avril) par Romulus.", zh:"罗慕路斯建立罗马（4月21日）。"},
+              {date:"509 av.", key:true, fr:"Chute de la royauté → début de la République.", zh:"王政终结 → 共和国开端。"},
+              {date:"31 av.", key:true, fr:"Bataille d'Actium : Octave seul maître de Rome.", zh:"阿克提乌姆海战：屋大维成为罗马唯一主宰。"},
+              {date:"27 av.", key:true, fr:"Octave reçoit le titre d'Auguste → début de l'Empire.", zh:"屋大维获「奥古斯都」尊号 → 帝国开端。"},
+              {date:"476 ap.", key:true, fr:"Chute de l'Empire romain d'Occident.", zh:"西罗马帝国灭亡。"}
+            ]}
+          ]
+        },
+        {
+          titleFr:"Les trois régimes",
+          titleZh:"三大政体",
+          blocks:[
+            {type:"points", items:[
+              {fr:"<span class='term'>La Royauté</span> (753–509 av.) : fondée par Romulus ; 7 rois jusqu'à la chute de Tarquin le Superbe.",
+               zh:"<span class='term'>王政</span>（前753–前509）：罗慕路斯所建；七王相继，至傲王塔克文被逐而终。"},
+              {fr:"<span class='term'>La République</span> (509–31/27 av.) : instaurée après le viol de Lucrèce ; serment de ne plus jamais avoir de roi à Rome.",
+               zh:"<span class='term'>共和国</span>（前509–前31/27）：因卢克蕾提娅受辱事件而建立；罗马人立誓永不再立王。"},
+              {fr:"<span class='term'>L'Empire</span> (31/27 av.–476 ap.) : concentration du pouvoir entre les mains d'un seul homme.",
+               zh:"<span class='term'>帝国</span>（前31/27–公元476）：权力集中于一人之手。"}
+            ]}
+          ]
+        }
+      ]
+    },
+    /* ---------- 2. Royauté ---------- */
+    {
+      num:"II", titleFr:"La Royauté", titleZh:"王政时期",
+      cards:[
+        {
+          titleFr:"Source & nature : Tite-Live",
+          titleZh:"史料与性质：李维",
+          blocks:[
+            {type:"def", fr:"La royauté est racontée par l'historien Tite-Live (Iᵉʳ s. ap. J.-C.). À l'époque, l'histoire est un genre littéraire : il écrit un récit, fait parler ses personnages → fiabilité à nuancer.",
+             zh:"王政时期由史家<b>李维 (Tite-Live)</b>（公元1世纪）记述。当时历史是一种文学体裁：他写的是「叙事」，还让人物开口「演讲」→ 可信度需打折扣。"},
+            {type:"def", fr:"Il écrit sous Auguste : il compose le « roman national » romain. Plus utile pour comprendre l'idéologie augustéenne que pour les faits. La royauté mêle histoire et mythe : on a une « historicisation du mythe ».",
+             zh:"他在奥古斯都治下写作：撰写罗马的「民族神话史诗」。它对理解<b>奥古斯都意识形态</b>比对还原史实更有用。王政混合了历史与神话：即「神话的历史化」。"}
+          ]
+        },
+        {
+          titleFr:"Les sept rois",
+          titleZh:"七位国王",
+          blocks:[
+            {type:"def", fr:"Les 3 premiers rois illustrent la trifonctionnalité de Dumézil (mythe historicisé) :",
+             zh:"前三位国王体现了杜梅齐尔的「三功能说」(trifonctionnalité)（被历史化的神话）："},
+            {type:"points", items:[
+              {fr:"<span class='term'>Romulus</span> : fondateur, 1ᵉʳ roi.", zh:"<span class='term'>罗慕路斯</span>：奠基者，首王。"},
+              {fr:"<span class='term'>Numa Pompilius</span> : apporte la religion (fonction sacerdotale).", zh:"<span class='term'>努马·庞皮利乌斯</span>：把宗教引入罗马（祭司功能）。"},
+              {fr:"<span class='term'>Tullus Hostilius</span> : belliqueux, détruit Albe (fonction guerrière).", zh:"<span class='term'>图卢斯·荷斯提利乌斯</span>：好战，摧毁阿尔巴（战士功能）。"},
+              {fr:"<span class='term'>Ancus Marcius</span> : conquête du Latium, construit Ostie (fonction productive).", zh:"<span class='term'>安库斯·马尔奇乌斯</span>：征服拉丁姆，兴建奥斯提亚（生产功能）。"},
+              {fr:"Puis 3 rois <span class='term'>étrusques</span> (peuple de Toscane) : Tarquin l'Ancien, Servius Tullius, Tarquin le Superbe.",
+               zh:"随后是三位<span class='term'>伊特鲁里亚</span>国王（托斯卡纳地区民族）：老塔克文、塞尔维乌斯·图利乌斯、傲王塔克文。"}
+            ]},
+            {type:"def", fr:"Apport étrusque : ils assèchent les marécages (égouts encore en usage), créent le forum (place publique : marché + réunion) → synœcisme (regroupement de villages en une cité). Période archéologiquement attestée même si la date de 753 est légendaire.",
+             zh:"伊特鲁里亚人的贡献：排干沼泽（下水道至今仍在用），建立<b>广场 (forum)</b>（公共空间：市场+集会）→ <b>聚居 (synœcisme)</b>（村落合并为城邦）。即便753这一年份是传说，该时期已被考古证实。"}
+          ]
+        },
+        {
+          titleFr:"Lucrèce & la fin de la royauté (509)",
+          titleZh:"卢克蕾提娅 与 王政终结（前509）",
+          blocks:[
+            {type:"def", fr:"Des nobles vantent les vertus de leurs femmes. Sextus Tarquin viole Lucrèce, réputée pour sa piété ; par vertu, elle se confie à son père puis se suicide. Brutus la venge → expulsion des rois → naissance de la République.",
+             zh:"贵族们夸耀各自妻子的德行。塞克斯图斯·塔克文强暴了以虔敬著称的卢克蕾提娅；她出于贞德向父亲坦白后自尽。<b>布鲁图斯</b>为她复仇 → 驱逐王室 → 共和国诞生。"},
+            {type:"def", fr:"Conséquence idéologique : depuis Tarquin le Superbe, l'idée de royauté est détestée des Romains, tandis que la République est associée à la Liberté.",
+             zh:"意识形态后果：自傲王塔克文起，罗马人<b>痛恨「王政」</b>这一概念，而把<b>共和</b>与「自由」联系在一起。"}
+          ]
+        }
+      ]
+    },
+    /* ---------- 3. République ---------- */
+    {
+      num:"III", titleFr:"La République & ses institutions", titleZh:"共和国 与 其制度",
+      cards:[
+        {
+          titleFr:"Res publica & lutte des ordres",
+          titleZh:"「公共之物」与 阶层斗争",
+          blocks:[
+            {type:"def", fr:"Res publica = « la chose publique ». Ce n'est pas une démocratie mais une aristocratie : le pouvoir est confisqué par la noblesse (patriciens).",
+             zh:"<b>Res publica</b> = 「公共之物」。它不是民主，而是<b>贵族制</b>：权力被贵族（patriciens）把持。"},
+            {type:"points", items:[
+              {fr:"<span class='term'>Patriciens</span> (venus avec Romulus) : tous les droits.",
+               zh:"<span class='term'>贵族 (patriciens)</span>（随罗慕路斯而来）：拥有一切权利。"},
+              {fr:"<span class='term'>Plébéiens</span> (les autres) : tous les devoirs, gros des troupes, aucun droit. Ils font sécession (quittent Rome).",
+               zh:"<span class='term'>平民 (plébéiens)</span>（其余人）：承担一切义务，是军队主力，却无权利。于是「撤离」罗马（罢工式分离）。"}
+            ]},
+            {type:"example", label:"La fable d'Agrippa", fr:"Pour les faire revenir, Ménénius Agrippa raconte l'apologue des membres et de l'estomac : chacun est un membre du même corps. Les plébéiens reviennent.",
+             zh:"为劝平民回城，<b>梅内尼乌斯·阿格里帕</b>讲了「肢体与胃」的寓言：人人都是同一身体的一部分。平民遂返城。"},
+            {type:"def", fr:"Concession majeure : la loi des XII Tables — mise par écrit des lois (avant : justice coutumière → procès inéquitables). Connaître la loi devient possible pour tous.",
+             zh:"重大让步：<b>十二铜表法</b>——把法律成文化（此前为习惯法 → 审判不公）。法律从此人人可知。"}
+          ]
+        },
+        {
+          titleFr:"La constitution mixte (Polybe / Cicéron)",
+          titleZh:"混合政体（波利比乌斯/西塞罗）",
+          blocks:[
+            {type:"def", fr:"Polybe (historien grec) juge la République romaine le meilleur régime car elle combine trois principes :",
+             zh:"希腊史家<b>波利比乌斯</b>认为罗马共和是最佳政体，因为它结合了三种原则："},
+            {type:"table", head:["Élément 要素","Principe 原则"], rows:[
+              ["Les magistratures 官职（行政）","Monarchie 君主制（执行权）"],
+              ["Les assemblées du peuple 人民大会","Démocratie 民主制"],
+              ["Le Sénat 元老院","Aristocratie 贵族制"]
+            ]}
+          ]
+        },
+        {
+          titleFr:"Le cursus honorum",
+          titleZh:"荣誉之路（官职序列）",
+          blocks:[
+            {type:"def", fr:"Les magistratures sont annuelles, électives, collégiales (jamais seul) et non reconductibles (délai avant de se représenter) — pour empêcher qu'un seul homme accapare le pouvoir. Ordre déterminé :",
+             zh:"官职是<b>一年一任、选举产生、合议制（绝不单独任职）、不可连任</b>（再任需间隔）——目的是防止个人独揽大权。固定顺序为："},
+            {type:"points", items:[
+              {fr:"1. <span class='term'>Questeur</span> : magistrature financière ; trésorier, assiste consul/préteur.",
+               zh:"1. <span class='term'>财务官 (questeur)</span>：财政职务；司库，辅佐执政官/裁判官。"},
+              {fr:"2. <span class='term'>Édile</span> (min. 31 ans) : gestion de la ville — police, marchés & approvisionnement, jeux du cirque.",
+               zh:"2. <span class='term'>市政官 (édile)</span>（最低31岁）：管理城市——治安、市场与供给、竞技表演。"},
+              {fr:"3. <span class='term'>Préteur</span> : magistrature judiciaire. Préteur urbain (litiges entre citoyens) / pérégrin (citoyen vs étranger). Détient l'imperium (pouvoir de contraindre et punir), auspices majeurs, 2 licteurs.",
+               zh:"3. <span class='term'>裁判官 (préteur)</span>：司法职务。城市裁判官（公民间诉讼）/ 外事裁判官（公民对外邦人）。拥有 <b>imperium</b>（强制与惩罚权）、大占卜权、2名扈从 (licteurs)。"},
+              {fr:"4. <span class='term'>Consul</span> (×2) : magistrats suprêmes. Convoquent et président le Sénat et les comices, commandent les armées, sont éponymes (l'année porte leur nom). Élus par les comices centuriates.",
+               zh:"4. <span class='term'>执政官 (consul)</span>（两名）：最高官职。召集并主持元老院与大会，统帅军队，且为「纪年官」（年份以其名命名）。由百人队大会选出。"}
+            ]},
+            {type:"points", items:[
+              {fr:"<span class='term'>Censeurs</span> : tous les 5 ans pour 18 mois (anciens consuls). Recensement → album sénatorial ; lustrum = purification.",
+               zh:"<span class='term'>监察官 (censeurs)</span>：每5年任18个月（由卸任执政官担任）。负责人口普查 → 编订元老名册；lustrum=净化仪式。"},
+              {fr:"<span class='term'>Tribuns de la plèbe</span> : élus pour 1 an, inviolables et sacrés, issus de la plèbe. Droit de veto sur tous les autres magistrats — si puissants que des patriciens se « déguisent » en plébéiens pour y accéder.",
+               zh:"<span class='term'>保民官 (tribuns de la plèbe)</span>：任期1年，人身不可侵犯、神圣，出身平民。对其他一切官员拥有<b>否决权 (veto)</b>——权力之大，以致某些贵族「伪装」成平民以求当选。"}
+            ]}
+          ]
+        },
+        {
+          titleFr:"Le Sénat & les courants",
+          titleZh:"元老院 与 政治派别",
+          blocks:[
+            {type:"def", fr:"Pour être sénateur : niveau de richesse + de moralité + avoir exercé une magistrature. Le Sénat gère les biens du peuple, a des prérogatives diplomatiques. SPQR (Senatus PopulusQue Romanus) sur les textes officiels : on ne dissocie pas Sénat et peuple. Le senatus consulte = avis du Sénat ayant force de loi.",
+             zh:"成为元老的条件：财产+品德门槛，且曾任官职。元老院管理人民财产、握有外交特权。官方文书署 <b>SPQR</b>（元老院与罗马人民）：元老与人民不可分割。<b>元老院决议 (senatus consulte)</b>=具有法律效力的元老院意见。"},
+            {type:"points", items:[
+              {fr:"<span class='term'>Optimates</span> : le Sénat est le garant de l'État (pro-aristocratie).",
+               zh:"<span class='term'>贵人派 (Optimates)</span>：认为元老院是国家的守护者（亲贵族）。"},
+              {fr:"<span class='term'>Populares</span> : le peuple est le garant de l'État.",
+               zh:"<span class='term'>平民派 (Populares)</span>：认为人民才是国家的守护者。"}
+            ]},
+            {type:"example", label:"Démocratie à nuancer", fr:"Le vote favorise les plus riches : les classes aisées sont quasi assurées de faire basculer le scrutin.",
+             zh:"「民主」需打折扣：投票制度偏向最富有者，富裕阶层几乎稳操胜券。"}
+          ]
+        }
+      ]
+    },
+    /* ---------- 4. Défense & conquêtes ---------- */
+    {
+      num:"IV", titleFr:"Défense & conquêtes", titleZh:"防卫 与 征服",
+      cards:[
+        {
+          titleFr:"Héros des débuts (face à Porsenna)",
+          titleZh:"早期英雄（对抗波尔塞纳）",
+          blocks:[
+            {type:"def", fr:"À la chute de la royauté, Rome est assiégée par les Étrusques de Porsenna. Tite-Live (sous Auguste) façonne des figures d'héroïsme romain :",
+             zh:"王政崩溃之际，罗马被波尔塞纳的伊特鲁里亚军围困。李维（奥古斯都治下）塑造出一批罗马英雄形象："},
+            {type:"points", items:[
+              {fr:"<span class='term'>Clélie</span> : otage qui s'échappe (héroïsme féminin).",
+               zh:"<span class='term'>克莱莉娅 (Clélie)</span>：人质，逃脱归来（女性英雄主义）。"},
+              {fr:"<span class='term'>Mucius Scévola</span> : vise Porsenna mais tue le mauvais homme ; pour se punir, il brûle sa propre main.",
+               zh:"<span class='term'>穆奇乌斯·斯凯沃拉</span>：本欲刺杀波尔塞纳却杀错人；为自惩，把自己的手伸进火中烧。"},
+              {fr:"<span class='term'>Horatius Coclès</span> : regagne Rome à la nage pour empêcher les Étrusques d'y entrer.",
+               zh:"<span class='term'>贺拉提乌斯·科克勒斯</span>：游泳回罗马，阻止伊特鲁里亚人入城（守桥）。"}
+            ]},
+            {type:"example", label:"Les oies du Capitole (390 av.)", fr:"Invasion des Gaulois de Brennus. Les Romains se réfugient au Capitole ; pendant leur sommeil, les oies de Junon crient et les réveillent — Rome est sauvée.",
+             zh:"前390年布伦努斯率高卢人入侵。罗马人退守卡皮托利山；趁众人熟睡，<b>朱诺的鹅</b>鸣叫示警，唤醒罗马人——罗马得救。"}
+          ]
+        },
+        {
+          titleFr:"Conquêtes & guerres puniques",
+          titleZh:"征服 与 布匿战争",
+          blocks:[
+            {type:"points", items:[
+              {fr:"Conquête de l'Italie achevée en <span class='term'>272 av.</span> (prise de Tarente). Rome entre alors en contact avec les cités de la Grande Grèce (colonies grecques).",
+               zh:"意大利的征服于<span class='term'>前272年</span>完成（攻占塔兰托）。罗马由此接触「大希腊」诸城邦（希腊殖民城市）。"},
+              {fr:"<span class='term'>Guerres puniques</span> (contre Carthage) : 1ʳᵉ 264–241 av. ; 2ᵉ 219–202 av.",
+               zh:"<span class='term'>布匿战争</span>（对迦太基）：第一次 前264–241；第二次 前219–202。"},
+              {fr:"Gains en Méditerranée orientale : chute des royaumes hellénistiques (fondés par les successeurs/généraux d'Alexandre le Grand), conquis par Rome.",
+               zh:"东地中海的扩张：希腊化王国（由亚历山大大帝的继业者/将领所建）相继覆灭，被罗马征服。"},
+              {fr:"Conséquence : conquérir oblige à sécuriser et administrer → on envoie des gouverneurs dans les provinces. Les généraux conquérants (Pompée, César) gagnent un énorme prestige → crise de fin de République.",
+               zh:"后果：征服必须随之以「安定+治理」→ 派<b>总督</b>赴各行省。征服型将领（庞培、恺撒）由此获得巨大声望 → 共和末期危机的根源。"}
+            ]}
+          ]
+        }
+      ]
+    },
+    /* ---------- 5. Guerres civiles ---------- */
+    {
+      num:"V", titleFr:"Guerres civiles → fin de la République", titleZh:"内战 → 共和终结",
+      cards:[
+        {
+          titleFr:"Les conflits successifs",
+          titleZh:"接连不断的内战",
+          blocks:[
+            {type:"dates", items:[
+              {date:"≈ 88 av.", fr:"Marius (Populares, prestige gagné contre les Germains) contre Sylla (Optimates). Sylla suspend les institutions et se nomme dictateur.",
+               zh:"马略（平民派，因战胜日耳曼人获声望）对阵苏拉（贵人派）。苏拉中止各项制度，自任独裁官。"},
+              {date:"≈ 49 av.", fr:"1ᵉʳ triumvirat : Pompée (a chassé les pirates), César (ambitieux), Crassus (mort tôt). César triomphe de Pompée (48 av.) → seul maître de Rome.",
+               zh:"前三头同盟：庞培（曾剿灭海盗）、恺撒（野心勃勃）、克拉苏（早死）。恺撒在前48年击败庞培 → 成为罗马唯一主宰。"},
+              {date:"15 mars 44", fr:"César, nommé dictateur pour une durée bien supérieure aux 6 mois habituels, est assassiné aux ides de mars par Brutus et d'autres sénateurs (reproche : accaparer le pouvoir, goût pour la royauté).",
+               zh:"恺撒被任命为远超惯例6个月期限的独裁官，于「3月望日」被布鲁图斯等元老刺杀（罪名：独揽大权、有称王之意）。"},
+              {date:"≈ 42 av.", fr:"Les héritiers de César (Octave & Marc-Antoine) battent ses assassins (les « tyrannicides »).",
+               zh:"恺撒的继承人（屋大维与马克·安东尼）击败「弑君者」（自称诛暴者的刺客们）。"},
+              {date:"31 av.", key:true, fr:"Octave (fils adoptif) contre Marc-Antoine, discrédité par sa liaison avec Cléopâtre (reine « barbare »). Bataille d'Actium : victoire d'Octave.",
+               zh:"屋大维（养子）对阵马克·安东尼——后者因与「蛮族女王」克莉奥帕特拉的私情而失去合法性。<b>阿克提乌姆海战</b>：屋大维获胜。"},
+              {date:"30 av.", fr:"Antoine et Cléopâtre se suicident ; Octave devient maître de l'Égypte (terre fertile). Fin de la République.",
+               zh:"安东尼与克莉奥帕特拉自尽；屋大维成为埃及（肥沃之地）的主人。共和国就此终结。"}
+            ]},
+            {type:"def", fr:"La dictature : magistrature d'urgence ; le dictateur, assisté du « maître de cavalerie », ne devait durer que 6 mois maximum. La violation de cette règle par César fut un coup dur pour la République.",
+             zh:"独裁官 (dictature)：紧急状态下的临时职务；独裁官由「骑兵长」辅佐，<b>最多6个月</b>。恺撒违反此规，对共和制是沉重一击。"}
+          ]
+        }
+      ]
+    },
+    /* ---------- 6. Empire ---------- */
+    {
+      num:"VI", titleFr:"Le fonctionnement de l'Empire", titleZh:"帝国的运作",
+      cards:[
+        {
+          titleFr:"Auguste & l'auctoritas (27 av.)",
+          titleZh:"奥古斯都 与「权威」（前27）",
+          blocks:[
+            {type:"def", fr:"En 27 av., le Sénat accorde à Octave le surnom d'Augustus. Racines : augeo (accroître, garantir) + augur (adoubé par les dieux). Titre honorifique, non institutionnel : il confère l'auctoritas (= dignité + charisme + prestige supérieur), qui fonde tout le pouvoir d'Auguste. Il se définit comme le Primus inter pares (le premier parmi ses pairs).",
+             zh:"前27年，元老院授予屋大维「<b>奥古斯都 (Augustus)</b>」尊号。词根：augeo（增益、担保）+ augur（受神祝圣）。这是<b>荣誉性而非制度性</b>头衔：它赋予 <b>auctoritas</b>（=尊严+魅力+超群声望），构成奥古斯都全部权力的基础。他自称 <b>Primus inter pares</b>（同侪之首）。"},
+            {type:"def", fr:"Stratégie : les institutions républicaines subsistent mais ne servent plus à rien. Sans être magistrat, Auguste cumule leurs prérogatives : puissance tribunitienne (pouvoir des tribuns) + imperium (pouvoir des consuls). Il a le pouvoir sans la fonction : c'est fragile, mais cela repose sur l'auctoritas = stabilité. But : être princeps (le principat).",
+             zh:"策略：共和制度保留下来，却已名存实亡。奥古斯都不任官职，却集各职权于一身：<b>保民官权 (puissance tribunitienne)</b>+<b>统帅权 (imperium)</b>。他有权而无职：看似脆弱，但建立在 auctoritas 之上即稳定。目标：成为 <b>princeps（元首）</b>，即「元首制 (principat)」。"},
+            {type:"points", items:[
+              {fr:"Titres impériaux : <span class='term'>Princeps</span> (celui qui parle en premier au Sénat), <span class='term'>César</span>, <span class='term'>Imperator</span>.",
+               zh:"皇帝头衔：<span class='term'>Princeps</span>（在元老院首先发言者）、<span class='term'>César（恺撒）</span>、<span class='term'>Imperator（统帅）</span>。"},
+              {fr:"<span class='term'>Le Conseil du Prince</span> : conseillers choisis par l'empereur, incluant parfois des affranchis (anciens esclaves) — ce qui heurtait la noblesse traditionnelle.",
+               zh:"<span class='term'>元首顾问会 (Conseil du Prince)</span>：皇帝亲自挑选的顾问，有时包括<b>被释奴 (affranchis)</b>（昔日奴隶）——这令传统贵族不快。"}
+            ]}
+          ]
+        },
+        {
+          titleFr:"Stabilité culturelle & dynasties",
+          titleZh:"文化稳定 与 王朝",
+          blocks:[
+            {type:"def", fr:"Malgré les changements politiques, l'enseignement reste stable pendant 5 siècles (Iᵉʳ–Vᵉ s.), fondé sur le « quadrige » de 4 auteurs : Cicéron, Salluste, Virgile, Térence.",
+             zh:"尽管政局更迭，教育在五个世纪（1–5世纪）内保持稳定，奠基于「四马战车 (quadrige)」般的四位作家：<b>西塞罗、撒路斯特、维吉尔、泰伦提乌斯</b>。"},
+            {type:"def", fr:"Régime stable après la mort d'Auguste (14 ap.). Succession : Tibère (14–37) → Caligula (37–41) → Claude (41–54, tué par son épouse Agrippine) → Néron (54–68) → année des 4 empereurs (68–69 : Galba, Othon, Vitellius) → Vespasien (69–79) → Titus (79–81) → Domitien (81–96, attitude de tyran).",
+             zh:"奥古斯都死后（公元14年）政权稳固。继位：提比略(14–37)→卡里古拉(37–41)→克劳狄(41–54，被其妻阿格里皮娜毒杀)→尼禄(54–68)→四帝之年(68–69：加尔巴、奥托、维特里乌斯)→韦斯帕芗(69–79)→提图斯(79–81)→图密善(81–96，行事如暴君)。"},
+            {type:"points", items:[
+              {fr:"<span class='term'>Haut-Empire</span> : 27 av.–235 ap. (Julio-Claudiens, Flaviens, Antonins, jusqu'aux Sévères).",
+               zh:"<span class='term'>前期帝国 (Haut-Empire)</span>：前27–公元235（朱里亚-克劳狄、弗拉维、安东尼王朝，至塞维鲁王朝）。"},
+              {fr:"<span class='term'>Crise du IIIᵉ siècle</span> : 235–284 ap. Hausse des périls extérieurs ; un général victorieux se fait nommer empereur pour défendre l'État → déstabilisation.",
+               zh:"<span class='term'>三世纪危机</span>：公元235–284。外患剧增；获胜的将军被拥立为帝以御外敌 → 政局动荡。"},
+              {fr:"<span class='term'>Bas-Empire</span> (Antiquité tardive) : transition située entre la fin du IIᵉ s. (Commode) et la fin du IIIᵉ s. (Dioclétien).",
+               zh:"<span class='term'>后期帝国 (Bas-Empire)</span>（晚期古代）：其起点学界定于2世纪末（康茂德）至3世纪末（戴克里先）之间。"}
+            ]}
+          ]
+        }
+      ]
+    },
+    /* ---------- 7. Julio-Claudiens & Flaviens ---------- */
+    {
+      num:"VII", titleFr:"Julio-Claudiens & Flaviens", titleZh:"朱里亚-克劳狄 与 弗拉维王朝",
+      cards:[
+        {
+          titleFr:"La dynastie julio-claudienne (27 av.–68 ap.)",
+          titleZh:"朱里亚-克劳狄王朝（前27–公元68）",
+          blocks:[
+            {type:"def", fr:"Première dynastie impériale, descendant de la famille de César et d'Auguste. Période de la Pax Romana (paix romaine) : prospérité et stabilité des frontières.",
+             zh:"第一个帝国王朝，出自恺撒与奥古斯都家族。处于「<b>罗马治世 (Pax Romana)</b>」时期：繁荣昌盛、边境稳定。"},
+            {type:"dates", items:[
+              {date:"27 av.–14 ap.", fr:"Auguste : fondateur de l'Empire. Réorganise les provinces, crée l'armée permanente et la garde prétorienne. Désastre de Teutoburg (9 ap.) : Arminius anéantit 3 légions de Varus → la frontière est fixée sur le Rhin et le Danube.",
+               zh:"<b>奥古斯都</b>：帝国奠基者。重组行省，建立常备军与禁卫军 (garde prétorienne)。<b>条顿堡森林惨败</b>（公元9年）：阿米尼乌斯歼灭瓦鲁斯的三个军团 → 边界遂定于<b>莱茵河与多瑙河</b>。"},
+              {date:"14–37", fr:"Tibère : bon administrateur mais sombre et soupçonneux, se retire à Capri. C'est sous son règne que Jésus est crucifié (vers 30–33).",
+               zh:"<b>提比略</b>：善于治理，却阴郁多疑，隐居卡普里岛。<b>耶稣即在其治下被钉十字架</b>（约公元30–33年）。"},
+              {date:"37–41", fr:"Caligula : sombre dans la folie et la tyrannie (dépenses extravagantes, culte de sa personne). Assassiné par la garde prétorienne.",
+               zh:"<b>卡里古拉</b>：陷入疯狂与暴政（挥霍无度、自我神化）。被禁卫军刺杀。"},
+              {date:"41–54", fr:"Claude : malgré son physique, excellent administrateur. Conquête de la Bretagne (43 ap.). S'appuie sur des affranchis puissants. Empoisonné (dit-on) par son épouse Agrippine.",
+               zh:"<b>克劳狄</b>：虽相貌不佳，却是出色的治理者。<b>征服不列颠</b>（公元43年）。倚重权势很大的被释奴。相传被其妻<b>阿格里皮娜</b>毒死。"},
+              {date:"54–68", fr:"Néron : grand incendie de Rome (64) → 1ʳᵉ persécution des chrétiens, accusés du sinistre. Début de la révolte juive (66). Tyrannie et révoltes → il se suicide (68) : fin de la dynastie.",
+               zh:"<b>尼禄</b>：<b>罗马大火</b>（64年）→ 基督徒被诬纵火而遭首次迫害。<b>犹太起义</b>爆发（66年）。暴政激起反叛 → 自杀（68年）：王朝告终。"}
+            ]}
+          ]
+        },
+        {
+          titleFr:"L'année des quatre empereurs (68–69)",
+          titleZh:"四帝之年（68–69）",
+          blocks:[
+            {type:"def", fr:"Guerre civile après la chute de Néron : quatre prétendants se succèdent en un an — Galba, Othon, Vitellius — avant que Vespasien ne l'emporte et fonde une nouvelle dynastie.",
+             zh:"尼禄死后的内战：一年之内四位争位者相继登场——加尔巴、奥托、维特里乌斯——最终<b>韦斯帕芗</b>胜出，开创新王朝。"}
+          ]
+        },
+        {
+          titleFr:"La dynastie flavienne (69–96)",
+          titleZh:"弗拉维王朝（69–96）",
+          blocks:[
+            {type:"dates", items:[
+              {date:"69–79", fr:"Vespasien : restaure les finances de l'État. Commence la construction du Colisée. Son fils Titus prend et détruit Jérusalem (70) : le Temple est rasé (arc de Titus).",
+               zh:"<b>韦斯帕芗</b>：重整国家财政。开建<b>斗兽场 (Colisée)</b>。其子提图斯<b>攻陷并摧毁耶路撒冷</b>（70年）：圣殿被夷平（提图斯凯旋门）。"},
+              {date:"79–81", fr:"Titus : inaugure le Colisée (80). Sous son règne, éruption du Vésuve (79) qui ensevelit Pompéi et Herculanum.",
+               zh:"<b>提图斯</b>：为斗兽场举行落成典礼（80年）。其在位期间<b>维苏威火山爆发</b>（79年），掩埋庞贝与赫库兰尼姆。"},
+              {date:"81–96", fr:"Domitien : gouvernement autoritaire, adopte une attitude de tyran et un culte impérial appuyé. Assassiné ; il subit la damnatio memoriae.",
+               zh:"<b>图密善</b>：专制统治，行事如暴君，强推皇帝崇拜。遭刺杀，并被处以「除忆诅咒 (damnatio memoriae)」。"}
+            ]}
+          ]
+        }
+      ]
+    },
+    /* ---------- 8. Antonins & Sévères ---------- */
+    {
+      num:"VIII", titleFr:"Antonins & Sévères", titleZh:"安东尼 与 塞维鲁王朝",
+      cards:[
+        {
+          titleFr:"Les Antonins : les « bons empereurs » (96–192)",
+          titleZh:"安东尼王朝：「五贤帝」（96–192）",
+          blocks:[
+            {type:"def", fr:"Âge d'or de l'Empire, fondé sur l'adoption (chaque empereur choisit le meilleur successeur, non son fils). L'Empire atteint son apogée.",
+             zh:"帝国的黄金时代，建立在<b>收养制</b>之上（每位皇帝择「贤」而非择「子」为继承人）。帝国达到鼎盛。"},
+            {type:"dates", items:[
+              {date:"96–98", fr:"Nerva : empereur de transition, inaugure le système de l'adoption.",
+               zh:"<b>涅尔瓦</b>：过渡型皇帝，开创收养继承制。"},
+              {date:"98–117", fr:"Trajan : Optimus Princeps, dernier grand conquérant. Guerres daciques (101–102 puis 105–106) → conquête de la Dacie (colonne Trajane). Guerre parthique (113–117) → Mésopotamie. Apogée territorial de l'Empire en 117.",
+               zh:"<b>图拉真</b>：「最佳元首」，最后一位伟大的征服者。<b>达契亚战争</b>（101–102、105–106）→ 征服达契亚（图拉真柱）。<b>帕提亚战争</b>（113–117）→ 美索不达米亚。帝国疆域于<b>117年</b>达到顶峰。"},
+              {date:"117–138", fr:"Hadrien : abandonne les conquêtes orientales, consolide les frontières. Mur d'Hadrien en Bretagne (122). Écrase la révolte juive de Bar Kokhba (132–135).",
+               zh:"<b>哈德良</b>：放弃东方征服，转而巩固边防。在不列颠修筑<b>哈德良长城</b>（122年）。镇压<b>巴尔·科赫巴起义</b>（132–135）。"},
+              {date:"138–161", fr:"Antonin le Pieux : règne paisible et prospère, sans guerre majeure.",
+               zh:"<b>安东尼·庇护</b>：在位太平富庶，无重大战事。"},
+              {date:"161–180", fr:"Marc Aurèle : empereur-philosophe stoïcien (les Pensées). Guerres marcomanes (166–180) contre les Germains sur le Danube. Peste antonine, qui décime l'Empire.",
+               zh:"<b>马可·奥勒留</b>：斯多葛派「哲学家皇帝」（著《沉思录》）。<b>马科曼尼战争</b>（166–180）于多瑙河沿线抵御日耳曼人。<b>安东尼瘟疫</b>重创帝国。"},
+              {date:"180–192", fr:"Commode : fils de Marc Aurèle. Tyran (se prend pour Hercule). Sa mort marque souvent, pour les historiens, le début de la transition vers le Bas-Empire.",
+               zh:"<b>康茂德</b>：马可·奥勒留之子。暴君（自比赫拉克勒斯）。在史家看来，其死亡常被视为向<b>后期帝国</b>过渡的起点。"}
+            ]}
+          ]
+        },
+        {
+          titleFr:"Les Sévères (193–235)",
+          titleZh:"塞维鲁王朝（193–235）",
+          blocks:[
+            {type:"dates", items:[
+              {date:"193–211", fr:"Septime Sévère : empereur-soldat d'origine africaine. Appuie son pouvoir sur l'armée (« enrichissez les soldats »). Militarisation du régime.",
+               zh:"<b>塞普蒂米乌斯·塞维鲁</b>：非洲出身的军人皇帝。权力倚仗军队（名言：「让士兵们富起来」）。政权日益军事化。"},
+              {date:"211–217", fr:"Caracalla : édit de Caracalla (212), la constitutio antoniniana, qui accorde la citoyenneté romaine à tous les habitants libres de l'Empire — étape capitale.",
+               zh:"<b>卡拉卡拉</b>：颁布<b>《卡拉卡拉敕令》</b>（212年，即「安东尼努斯敕令」），授予帝国境内所有自由民以<b>罗马公民权</b>——影响深远的关键一步。"},
+              {date:"222–235", fr:"Sévère Alexandre : dernier des Sévères. Assassiné par ses soldats (235) → ouverture de la grande crise du IIIᵉ siècle.",
+               zh:"<b>塞维鲁·亚历山大</b>：王朝末帝。被部下士兵杀害（235年）→ 由此揭开<b>三世纪大危机</b>的序幕。"}
+            ]}
+          ]
+        }
+      ]
+    },
+    /* ---------- 9. Grandes guerres ---------- */
+    {
+      num:"IX", titleFr:"Les grandes guerres de Rome", titleZh:"罗马的重大战争",
+      cards:[
+        {
+          titleFr:"Guerres de conquête (République & Haut-Empire)",
+          titleZh:"征服战争（共和 与 前期帝国）",
+          blocks:[
+            {type:"dates", items:[
+              {date:"264–241 av.", fr:"1ʳᵉ guerre punique : Rome conquiert la Sicile sur Carthage. Rome devient une puissance navale.",
+               zh:"<b>第一次布匿战争</b>：罗马从迦太基手中夺取西西里。罗马由此成为海上强国。"},
+              {date:"219–202 av.", fr:"2ᵉ guerre punique : Hannibal envahit l'Italie (passage des Alpes, victoire de Cannes 216 av.) ; Scipion le bat finalement à Zama (202 av.).",
+               zh:"<b>第二次布匿战争</b>：汉尼拔翻越阿尔卑斯入侵意大利（坎尼会战大胜，前216年）；最终大西庇阿在<b>扎马战役</b>（前202年）击败之。"},
+              {date:"58–51 av.", fr:"Guerre des Gaules : César conquiert la Gaule. Siège d'Alésia (52 av.) : reddition de Vercingétorix. Prestige immense pour César.",
+               zh:"<b>高卢战争</b>：恺撒征服高卢。<b>阿莱西亚之围</b>（前52年）：维钦托利投降。恺撒因此声望大增。"},
+              {date:"9 ap.", fr:"Désastre de Teutoburg : Arminius détruit 3 légions romaines. Rome renonce à conquérir la Germanie au-delà du Rhin.",
+               zh:"<b>条顿堡森林惨败</b>：阿米尼乌斯歼灭三个罗马军团。罗马放弃征服莱茵河以东的日耳曼尼亚。"},
+              {date:"43 ap.", fr:"Conquête de la Bretagne, lancée sous Claude.",
+               zh:"<b>征服不列颠</b>，由克劳狄发动。"},
+              {date:"66–73 ap.", fr:"1ʳᵉ guerre judéo-romaine : prise et destruction de Jérusalem (70), chute de Massada (73–74).",
+               zh:"<b>第一次犹太-罗马战争</b>：耶路撒冷被攻陷并摧毁（70年），马萨达陷落（73–74年）。"},
+              {date:"101–106 ap.", fr:"Guerres daciques de Trajan : conquête de la Dacie (actuelle Roumanie).",
+               zh:"<b>图拉真的达契亚战争</b>：征服达契亚（今罗马尼亚）。"},
+              {date:"113–117 ap.", fr:"Guerre parthique de Trajan : conquête (éphémère) de l'Arménie et de la Mésopotamie.",
+               zh:"<b>图拉真的帕提亚战争</b>：（短暂地）征服亚美尼亚与美索不达米亚。"},
+              {date:"166–180 ap.", fr:"Guerres marcomanes : Marc Aurèle défend le Danube contre les peuples germaniques.",
+               zh:"<b>马科曼尼战争</b>：马可·奥勒留沿多瑙河抵御日耳曼诸族。"}
+            ]}
+          ]
+        },
+        {
+          titleFr:"Guerres de défense (Bas-Empire)",
+          titleZh:"防御战争（后期帝国）",
+          blocks:[
+            {type:"dates", items:[
+              {date:"IIIᵉ s.", fr:"Guerres contre les Sassanides (Perses) à l'est et les Germains au nord. En 260, l'empereur Valérien est capturé par le roi perse Shapur Iᵉʳ — humiliation inédite.",
+               zh:"对外战争：东御<b>萨珊波斯</b>，北御日耳曼。260年，皇帝<b>瓦勒良被波斯王沙普尔一世俘虏</b>——前所未有的奇耻大辱。"},
+              {date:"378 ap.", fr:"Bataille d'Andrinople : les Goths écrasent l'armée romaine ; l'empereur Valens est tué. Signe la vulnérabilité de l'Empire.",
+               zh:"<b>阿德里安堡战役</b>：哥特人大败罗马军，皇帝<b>瓦伦斯阵亡</b>。暴露了帝国的脆弱。"},
+              {date:"410 ap.", fr:"Sac de Rome par Alaric (Wisigoths) : choc immense, la Ville n'avait pas été prise depuis 800 ans.",
+               zh:"<b>阿拉里克率西哥特人洗劫罗马</b>：震撼至极——此城已八百年未被攻破。"},
+              {date:"451 ap.", fr:"Bataille des champs Catalauniques : le général Aetius, allié aux Wisigoths, arrête Attila et les Huns.",
+               zh:"<b>沙隆（卡塔劳尼）战役</b>：将领埃提乌斯联合西哥特人，遏止了<b>阿提拉率领的匈人</b>。"},
+              {date:"455 ap.", fr:"Sac de Rome par les Vandales de Genséric.",
+               zh:"<b>根塞里克率汪达尔人再次洗劫罗马</b>。"}
+            ]}
+          ]
+        }
+      ]
+    },
+    /* ---------- 10. Crise du IIIe siècle ---------- */
+    {
+      num:"X", titleFr:"La crise du IIIᵉ siècle (235–284)", titleZh:"三世纪危机（235–284）",
+      cards:[
+        {
+          titleFr:"L'anarchie militaire",
+          titleZh:"军事无政府状态",
+          blocks:[
+            {type:"def", fr:"Cinquante ans de chaos : environ vingt-six empereurs en un demi-siècle, presque tous proclamés par l'armée puis assassinés. Le pouvoir appartient aux légions.",
+             zh:"五十年的混乱：半个世纪内约有<b>二十六位皇帝</b>，几乎都由军队拥立、旋即被杀。权力落入军团之手。"},
+            {type:"points", items:[
+              {fr:"<span class='term'>Pressions extérieures</span> : Sassanides à l'est, Germains (Goths, Alamans, Francs) franchissant les frontières.",
+               zh:"<span class='term'>外部压力</span>：东方的萨珊波斯，北方越境的日耳曼诸族（哥特人、阿勒曼尼人、法兰克人）。"},
+              {fr:"<span class='term'>Sécessions</span> : l'Empire des Gaules (260–274) et le royaume de Palmyre de la reine Zénobie (270–273) se détachent.",
+               zh:"<span class='term'>分裂割据</span>：<b>高卢帝国</b>（260–274）与<b>泽诺比娅女王的帕尔米拉王国</b>（270–273）相继脱离。"},
+              {fr:"<span class='term'>Crise économique</span> : inflation galopante, dévaluation de la monnaie.",
+               zh:"<span class='term'>经济危机</span>：通货膨胀失控，货币严重贬值。"}
+            ]},
+            {type:"dates", items:[
+              {date:"270–275", fr:"Aurélien, surnommé Restitutor Orbis (« restaurateur du monde ») : réunifie l'Empire (reprend la Gaule et Palmyre) et fait construire le mur d'Aurélien autour de Rome.",
+               zh:"<b>奥勒良</b>，绰号「<b>世界复兴者 (Restitutor Orbis)</b>」：重新统一帝国（收复高卢与帕尔米拉），并为罗马城修筑<b>奥勒良城墙</b>。"}
+            ]}
+          ]
+        }
+      ]
+    },
+    /* ---------- 11. Dioclétien & Constantin ---------- */
+    {
+      num:"XI", titleFr:"Le Bas-Empire : Dioclétien & Constantin", titleZh:"后期帝国：戴克里先 与 君士坦丁",
+      cards:[
+        {
+          titleFr:"Dioclétien & la Tétrarchie (284–305)",
+          titleZh:"戴克里先 与 四帝共治（284–305）",
+          blocks:[
+            {type:"def", fr:"Dioclétien met fin à la crise et refonde l'État sur des bases nouvelles : c'est le début du Bas-Empire (ou Dominat, où l'empereur est un maître absolu, le dominus).",
+             zh:"戴克里先结束危机，在全新基础上重建国家：这是<b>后期帝国（君主专制 Dominat）</b>的开端——皇帝成为绝对的主宰 (dominus)。"},
+            {type:"points", items:[
+              {fr:"<span class='term'>La Tétrarchie</span> (293) : le pouvoir est partagé entre 2 Augustes (empereurs principaux) et 2 Césars (adjoints/héritiers) → gouvernement à quatre pour mieux défendre l'immense Empire.",
+               zh:"<span class='term'>四帝共治 (Tétrarchie)</span>（293年）：权力由 <b>2位「奥古斯都」（正帝）+ 2位「恺撒」（副帝/继承人）</b>分担 → 四人共治，以更好地守卫辽阔帝国。"},
+              {fr:"Réformes administratives, fiscales et militaires de grande ampleur.",
+               zh:"推行大规模的行政、财政与军事改革。"},
+              {fr:"<span class='term'>Grande persécution</span> des chrétiens (303), la dernière et la plus violente.",
+               zh:"对基督徒的<span class='term'>「大迫害」</span>（303年），是历史上最后也最残酷的一次。"},
+              {fr:"Fait unique : Dioclétien abdique volontairement (305) et se retire dans son palais.",
+               zh:"史无前例之举：戴克里先于305年<b>主动退位</b>，归隐其宫殿。"}
+            ]}
+          ]
+        },
+        {
+          titleFr:"Constantin & Théodose",
+          titleZh:"君士坦丁 与 狄奥多西",
+          blocks:[
+            {type:"dates", items:[
+              {date:"306–337", fr:"Constantin Iᵉʳ : bataille du pont Milvius (312) contre Maxence — vision « In hoc signo vinces » (par ce signe, tu vaincras). Édit de Milan (313) : liberté de culte. Réunifie l'Empire (324). Concile de Nicée (325). Fonde Constantinople (330), la « Nouvelle Rome ». Baptisé sur son lit de mort (337).",
+               zh:"<b>君士坦丁一世</b>：<b>米尔维安桥战役</b>（312年）击败马克森提乌斯——异象「<b>凭此标记，你必得胜</b>」。<b>米兰敕令</b>（313年）：信仰自由。统一帝国（324年）。召开<b>尼西亚大公会议</b>（325年）。<b>建立君士坦丁堡</b>（330年），即「新罗马」。临终受洗（337年）。"},
+              {date:"379–395", fr:"Théodose Iᵉʳ : édit de Thessalonique (380) → le christianisme devient religion d'État ; interdiction du paganisme. Dernier empereur à régner sur l'Empire uni. À sa mort (395), partage définitif entre ses deux fils.",
+               zh:"<b>狄奥多西一世</b>：<b>萨洛尼卡敕令</b>（380年）→ 基督教成为国教，异教被禁。<b>最后一位统治统一帝国的皇帝</b>。395年其死后，帝国在两子之间<b>永久分裂</b>。"}
+            ]}
+          ]
+        }
+      ]
+    },
+    /* ---------- 12. Division & chute de l'Occident ---------- */
+    {
+      num:"XII", titleFr:"Division & chute de l'Occident", titleZh:"帝国分裂 与 西罗马灭亡",
+      cards:[
+        {
+          titleFr:"L'Empire romain d'Occident (395–476)",
+          titleZh:"西罗马帝国（395–476）",
+          blocks:[
+            {type:"def", fr:"En 395, à la mort de Théodose, l'Empire est divisé définitivement : l'Occident (capitale : Rome puis Ravenne) à Honorius, l'Orient (capitale : Constantinople) à Arcadius. L'Occident, plus pauvre et plus exposé, s'effondre en moins d'un siècle sous les « Grandes invasions ».",
+             zh:"395年狄奥多西死后，帝国<b>永久一分为二</b>：<b>西部</b>（都城罗马，后迁拉文纳）归霍诺里乌斯，<b>东部</b>（都城君士坦丁堡）归阿卡狄乌斯。西部更穷、更易受攻，在「<b>蛮族大入侵</b>」之下不到一个世纪便崩溃。"},
+            {type:"dates", items:[
+              {date:"410", fr:"Sac de Rome par Alaric et les Wisigoths.",
+               zh:"阿拉里克率西哥特人洗劫罗马。"},
+              {date:"455", fr:"Sac de Rome par les Vandales.",
+               zh:"汪达尔人洗劫罗马。"},
+              {date:"476", key:true, fr:"Le chef germanique Odoacre dépose le dernier empereur d'Occident, Romulus Augustule, et renvoie les insignes impériaux à Constantinople → fin de l'Empire romain d'Occident.",
+               zh:"日耳曼首领<b>奥多亚克</b>废黜西罗马末帝<b>罗慕路斯·奥古斯都路斯</b>，将帝国徽记送回君士坦丁堡 → <b>西罗马帝国灭亡</b>。"}
+            ]},
+            {type:"example", label:"Pourquoi 476 ?", fr:"476 est une date symbolique : l'Empire d'Orient, lui, survivra encore près de mille ans. Rome n'a pas « disparu », elle s'est déplacée vers l'Est.",
+             zh:"476只是象征性的年份：东部帝国还将延续近<b>一千年</b>。罗马并未「消失」，而是把重心移向了东方。"}
+          ]
+        }
+      ]
+    },
+    /* ---------- 13. Empire d'Orient / Byzance ---------- */
+    {
+      num:"XIII", titleFr:"L'Empire d'Orient (Byzance)", titleZh:"东罗马帝国（拜占庭）",
+      cards:[
+        {
+          titleFr:"La survie de l'Orient (330–1453)",
+          titleZh:"东部的延续（330–1453）",
+          blocks:[
+            {type:"def", fr:"L'Empire romain d'Orient (que les modernes appellent « byzantin ») se considère lui-même comme l'Empire romain, simplement de langue grecque et de foi chrétienne. Capitale : Constantinople. Il dure jusqu'en 1453, soit près de mille ans après la chute de l'Occident.",
+             zh:"东罗马帝国（后人称之为「<b>拜占庭</b>」）始终自视为<b>罗马帝国</b>的延续，只是改用希腊语、信奉基督教。都城<b>君士坦丁堡</b>。它一直延续到<b>1453年</b>，比西罗马晚亡近千年。"},
+            {type:"dates", items:[
+              {date:"330", fr:"Constantin fonde Constantinople (ancienne Byzance), au carrefour de l'Europe et de l'Asie. La « Nouvelle Rome ».",
+               zh:"君士坦丁在欧亚交界处建立<b>君士坦丁堡</b>（旧名拜占庭），是为「新罗马」。"},
+              {date:"527–565", fr:"Justinien Iᵉʳ : apogée de l'Empire d'Orient. Reconquête d'une partie de l'Occident (Afrique vandale, Italie ostrogothique, sud de l'Espagne) par ses généraux Bélisaire et Narsès. Codifie le droit romain (Corpus Juris Civilis). Construit Sainte-Sophie (537). Réprime la révolte Nika (532). Subit la peste de Justinien (541).",
+               zh:"<b>查士丁尼一世</b>：东罗马的鼎盛期。借助名将<b>贝利撒留与纳尔西斯</b>，收复部分西部领土（汪达尔治下的北非、东哥特治下的意大利、西班牙南部）。编纂罗马法（<b>《民法大全》Corpus Juris Civilis</b>）。修建<b>圣索菲亚大教堂</b>（537年）。镇压<b>尼卡暴动</b>（532年）。遭遇<b>查士丁尼大瘟疫</b>（541年）。"},
+              {date:"610–641", fr:"Héraclius : victoire finale sur les Perses sassanides (628), mais perd la Syrie et l'Égypte face aux conquêtes arabes. Le grec remplace officiellement le latin → naissance de la civilisation proprement « byzantine ».",
+               zh:"<b>希拉克略</b>：最终击败萨珊波斯（628年），却在<b>阿拉伯人扩张</b>中丧失叙利亚与埃及。<b>希腊语正式取代拉丁语</b> → 真正意义上的「拜占庭文明」由此诞生。"},
+              {date:"1054", fr:"Le Grand Schisme : séparation définitive entre l'Église orthodoxe (Orient) et l'Église catholique (Occident).",
+               zh:"<b>东西教会大分裂</b>：东方<b>正教会</b>与西方<b>天主教会</b>就此永久分立。"},
+              {date:"1204", fr:"La 4ᵉ croisade détourne sa route et pille Constantinople — coup dont l'Empire ne se relèvera jamais vraiment.",
+               zh:"<b>第四次十字军东征</b>改道<b>劫掠君士坦丁堡</b>——帝国从此一蹶不振。"},
+              {date:"1453", key:true, fr:"Chute de Constantinople : le sultan ottoman Mehmed II prend la ville ; le dernier empereur, Constantin XI, meurt au combat → fin de l'Empire romain d'Orient et de l'Empire romain tout entier.",
+               zh:"<b>君士坦丁堡陷落</b>：奥斯曼苏丹<b>穆罕默德二世</b>攻克全城；末代皇帝<b>君士坦丁十一世</b>战死 → <b>东罗马帝国灭亡，整个罗马帝国的历史就此终结</b>。"}
+            ]}
+          ]
+        }
+      ]
+    },
+    /* ---------- 14. Fora & monuments ---------- */
+    {
+      num:"XIV", titleFr:"Fora impériaux & monuments", titleZh:"帝国广场 与 纪念建筑",
+      cards:[
+        {
+          titleFr:"Le forum & son déplacement",
+          titleZh:"广场 及其 政治重心的转移",
+          blocks:[
+            {type:"def", fr:"Forum = espace public à Rome, à fonction politique, économique et judiciaire. Avec l'Empire, le Forum républicain cesse d'être le centre politique : le pouvoir se déplace vers le mont Palatin → signe que le pouvoir réel appartient à l'Empereur, non au Sénat.",
+             zh:"<b>广场 (forum)</b>=罗马的公共空间，兼具政治、经济、司法功能。进入帝国后，<b>共和广场不再是政治中心</b>：权力转移至<b>帕拉蒂尼山</b> → 表明实权归于皇帝，而非元老院。"},
+            {type:"def", fr:"Le vieux forum devenant exigu, César (puis Auguste, Vespasien, Nerva, Trajan) construit de vastes places fermées. Tous les fora impériaux (sauf celui de Trajan) ont la même structure : une place à portiques + un temple dédié à un dieu choisi par l'empereur — pour légitimer son pouvoir. Différence avec le forum républicain : ils mettent en scène le pouvoir.",
+             zh:"旧广场日渐狭小，恺撒（后有奥古斯都、韦斯帕芗、涅尔瓦、图拉真）兴建封闭式大广场。除图拉真广场外，所有帝国广场结构相同：带柱廊的广场+一座皇帝指定神祇的神庙——以使其权力合法化。与共和广场的区别：它们「上演/展示权力」。"}
+          ]
+        },
+        {
+          titleFr:"Les cinq fora impériaux",
+          titleZh:"五座帝国广场",
+          blocks:[
+            {type:"dates", items:[
+              {date:"46 av.", fr:"Forum Iulium (César) — temple de Vénus Genitrix. César prétend descendre de la déesse par Iule, fils d'Énée → descendance divine.",
+               zh:"<b>恺撒广场</b>——维纳斯·吉尼特里克斯神庙。恺撒自称经由埃涅阿斯之子尤鲁斯而出自女神 → 神之后裔。"},
+              {date:"2 av.", fr:"Forum Augusti (Auguste) — temple de Mars Ultor (« le Vengeur »), car il vainquit Marc-Antoine grâce à lui. Légitime le retour de la paix (l'âge d'or).",
+               zh:"<b>奥古斯都广场</b>——「复仇者」<b>战神乌尔托尔</b>神庙，因借其力击败安东尼。象征和平（黄金时代）的回归。"},
+              {date:"75 ap.", fr:"Forum Pacis (Vespasien) — temple de la Paix.",
+               zh:"<b>韦斯帕芗广场</b>——和平神庙。"},
+              {date:"97 ap.", fr:"Forum Transitorium (Nerva) — temple de Minerve. Petit forum « de passage », coincé entre ceux d'Auguste et de Vespasien ; unifie les fora.",
+               zh:"<b>涅尔瓦广场</b>——密涅瓦神庙。狭小的「过道式」广场，挤在奥古斯都与韦斯帕芗广场之间，起连通作用。"},
+              {date:"112 ap.", fr:"Forum Traiani (Trajan) — le plus grand. Temple de Divus Traianus (Trajan divinisé). Fonctions novatrices : administrative (Basilique Ulpia) + culturelle (bibliothèques).",
+               zh:"<b>图拉真广场</b>——最大者。神化的图拉真 (Divus Traianus) 神庙。功能创新：行政（乌尔皮亚巴西利卡）+文化（图书馆）。"}
+            ]},
+            {type:"points", items:[
+              {fr:"<span class='term'>Trajan = Optimus Princeps</span>, dernier empereur conquérant ; apogée de l'Empire en 117. Bons empereurs divinisés à leur mort ; à l'inverse, les mauvais subissent la damnatio memoriae.",
+               zh:"<span class='term'>图拉真=「最佳元首」(Optimus Princeps)</span>，最后一位征服型皇帝；帝国疆域于公元117年达到顶峰。好皇帝死后被神化；反之，坏皇帝遭「除忆诅咒 (damnatio memoriae)」。"},
+              {fr:"<span class='term'>La colonne Trajane</span> (113 ap.) : 40 m de haut, un bas-relief en spirale relate la campagne de Dacie (actuelle Roumanie ; l'hymne roumain cite encore Trajan).",
+               zh:"<span class='term'>图拉真纪功柱</span>（公元113）：高40米，螺旋浮雕记述达契亚战役（今罗马尼亚；罗马尼亚国歌至今仍提及图拉真）。"}
+            ]}
+          ]
+        },
+        {
+          titleFr:"L'Ara Pacis & les édifices de spectacle",
+          titleZh:"和平祭坛 与 演出建筑",
+          blocks:[
+            {type:"def", fr:"L'Ara Pacis (« Autel de la Paix », 9 av.) : monument à la déesse Pax, outil de propagande pour le prestige d'Auguste. Il symbolise la paix retrouvée après les guerres civiles. Décor : niveau bas végétal (acanthe + petits animaux), niveau haut une procession guidée par Auguste, présenté comme descendant d'Énée.",
+             zh:"<b>和平祭坛 (Ara Pacis)</b>（前9年）：献给和平女神帕克斯的纪念物，是抬高奥古斯都声望的宣传工具。象征内战之后失而复得的和平。装饰：下层为植物纹（莨苕+小动物），上层为奥古斯都引领的游行队列，将其塑造为埃涅阿斯的后裔。"},
+            {type:"points", items:[
+              {fr:"<span class='term'>Théâtre</span> : demi-cercle fermé.", zh:"<span class='term'>剧场 (théâtre)</span>：封闭的半圆形。"},
+              {fr:"<span class='term'>Cirque</span> : allongé, pour les courses de chars.", zh:"<span class='term'>竞技场 (cirque)</span>：狭长形，用于战车赛。"},
+              {fr:"<span class='term'>Amphithéâtre</span> : ellipse, équivalent de deux théâtres (ex. le Colisée).", zh:"<span class='term'>圆形竞技场 (amphithéâtre)</span>：椭圆形，相当于两个剧场合一（如<b>斗兽场/科洛塞乌姆</b>）。"}
+            ]}
+          ]
+        }
+      ]
+    },
+    /* ---------- 15. Christianisme ---------- */
+    {
+      num:"XV", titleFr:"Le christianisme", titleZh:"基督教",
+      cards:[
+        {
+          titleFr:"De la persécution à la religion d'État",
+          titleZh:"从受迫害到国教",
+          blocks:[
+            {type:"def", fr:"Le christianisme naît au Iᵉʳ siècle (mort de Jésus vers l'an 30) et se diffuse via les disciples et les lettres de Paul. Il répond à la question de la vie après la mort — contrairement à la religion romaine civique.",
+             zh:"基督教兴起于公元1世纪（耶稣约公元30年受难），借门徒与<b>保罗书信</b>传播。它回应了「死后生命」的问题——这是罗马公民宗教所不具备的。"},
+            {type:"dates", items:[
+              {date:"64 ap.", fr:"Première persécution sous Néron à Rome (chrétiens accusés de l'incendie de Rome). → modèle du martyre (témoigner de sa foi par la mort).",
+               zh:"尼禄治下罗马的首次迫害（基督徒被指控纵火焚城）。→ 确立<b>殉道 (martyre)</b>的范式（以死见证信仰）。"},
+              {date:"313 ap.", fr:"Édit de Milan (Constantin & Licinius) : liberté de culte.",
+               zh:"<b>米兰敕令</b>（君士坦丁与李锡尼）：信仰自由。"},
+              {date:"337 ap.", fr:"Baptême de Constantin sur son lit de mort.",
+               zh:"君士坦丁临终受洗。"},
+              {date:"380 ap.", fr:"Édit de Thessalonique (Théodose) : le christianisme devient religion officielle ; les cultes païens sont interdits.",
+               zh:"<b>萨洛尼卡敕令</b>（狄奥多西）：基督教成为国教；异教崇拜被禁止。"}
+            ]},
+            {type:"def", fr:"Conséquence (IVᵉ s.) : crise d'identité — comment être un « vrai » chrétien sans martyre sanglant ? D'où le monachisme (vivre seul) et le cénobitisme (vivre en communauté), perçus comme un « martyre non sanglant ». On distingue l'ascèse (exercice sur le corps : privation, pauvreté) du monachisme (retrait en lieux isolés).",
+             zh:"后果（4世纪）：身份危机——血腥殉道既已不再，如何做「真正的」基督徒？于是出现<b>隐修 (monachisme，独居)</b>与<b>共修 (cénobitisme，群居)</b>，被视为「不流血的殉道」。须区分<b>苦修 (ascèse)</b>（对身体的操练：禁绝、贫穷）与隐修本身（退隐至偏僻之地）。"}
+          ]
+        },
+        {
+          titleFr:"Les textes sacrés",
+          titleZh:"圣典",
+          blocks:[
+            {type:"points", items:[
+              {fr:"<span class='term'>Ancien Testament</span> : d'abord en hébreu, traduit en grec au IIᵉ s. av. = la Septante (par 72 sages à Alexandrie).",
+               zh:"<span class='term'>旧约</span>：原为希伯来文，公元前2世纪译成希腊文 = <b>七十士译本 (Septante)</b>（亚历山大72位贤者所译）。"},
+              {fr:"<span class='term'>Nouveau Testament</span> : écrit en grec. Comprend les Actes des Apôtres, les lettres de Paul, l'Apocalypse, et les 4 Évangiles — les synoptiques (Marc, Matthieu, Luc) + Jean.",
+               zh:"<span class='term'>新约</span>：以希腊文写成。包括《使徒行传》、保罗书信、《启示录》，以及四部福音书——三部「对观福音」（马可、马太、路加）+《约翰福音》。"},
+              {fr:"<span class='term'>La Vulgate</span> : traduction latine uniformisée par Jérôme (fin IVᵉ s. ap.), remplaçant les « vieilles latines » (mauvaises traductions locales).",
+               zh:"<span class='term'>武加大译本 (Vulgate)</span>：由<b>哲罗姆 (Jérôme)</b>于4世纪末统一的拉丁文译本，取代各地拙劣的「古拉丁」译本。"}
+            ]},
+            {type:"example", label:"À ne pas confondre", fr:"Septante = traduction grecque de l'Ancien Testament (IIᵉ s. av.). Vulgate = traduction latine de toute la Bible par Jérôme (IVᵉ s. ap.).",
+             zh:"切勿混淆：七十士译本=旧约的<b>希腊文</b>译本（前2世纪）；武加大=哲罗姆的整本圣经<b>拉丁文</b>译本（公元4世纪）。"}
+          ]
+        }
+      ]
+    }
+  ]
+}
+];
+
+/* =======================================================================
+   RENDERING
+   ======================================================================= */
+let curBoard = 0, curSection = 0;
+
+function renderBoards(){
+  const el = document.getElementById('boards');
+  el.innerHTML = DATA.map((b,i)=>`
+    <div class="board-tab ${i===curBoard?'active':''}" onclick="selectBoard(${i})">
+      <div class="bt-num">${b.num}</div>
+      <div class="bt-fr">${b.fr}</div>
+      <div class="bt-zh">${b.zh}</div>
+    </div>`).join('');
+}
+
+function renderChips(){
+  const secs = DATA[curBoard].sections;
+  const el = document.getElementById('chips');
+  el.innerHTML = secs.map((s,i)=>`
+    <button class="chip ${i===curSection?'active':''}" onclick="selectSection(${i})">
+      <span class="rn">${s.num}</span>${s.titleZh}
+    </button>`).join('');
+}
+
+function renderBlock(b){
+  if(b.type==='def')
+    return `<div class="block def"><div class="fr">${b.fr}</div><div class="tr zh">${b.zh}</div></div>`;
+  if(b.type==='points')
+    return `<ul class="pts">${b.items.map(it=>`<li><div class="fr">${it.fr}</div><div class="tr zh">${it.zh}</div></li>`).join('')}</ul>`;
+  if(b.type==='example')
+    return `<div class="example"><span class="ex-lab">${b.label||'Exemple'}</span><div class="fr">${b.fr}</div><div class="tr zh">${b.zh}</div></div>`;
+  if(b.type==='keynote')
+    return `<div class="keynote">${b.html}</div>`;
+  if(b.type==='dates')
+    return `<div class="dates">${b.items.map(d=>`
+      <div class="date-row ${d.key?'key':''}"><span class="d">${d.date}</span>
+      <div class="dc"><div class="fr">${d.fr}</div><div class="tr zh">${d.zh}</div></div></div>`).join('')}</div>`;
+  if(b.type==='table')
+    return `<table class="tbl"><thead><tr>${b.head.map(h=>`<th>${h}</th>`).join('')}</tr></thead>
+      <tbody>${b.rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  return '';
+}
+
+function renderMain(){
+  const sec = DATA[curBoard].sections[curSection];
+  const m = document.getElementById('main');
+  m.innerHTML = `
+    <div class="section-head">
+      <span class="rn">${sec.num}</span>
+      <div><div class="t-fr">${sec.titleFr}</div><div class="t-zh">${sec.titleZh}</div></div>
+    </div>
+    ${sec.cards.map(c=>`
+      <div class="card">
+        <h3>${c.titleFr}</h3>
+        <div class="h-zh">${c.titleZh}</div>
+        ${c.blocks.map(renderBlock).join('')}
+      </div>`).join('')}`;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function selectBoard(i){ curBoard=i; curSection=0; renderBoards(); renderChips(); renderMain(); }
+function selectSection(i){ curSection=i; renderChips(); renderMain();
+  document.querySelectorAll('.chip')[i].scrollIntoView({inline:'center',behavior:'smooth',block:'nearest'}); }
+
+renderBoards(); renderChips(); renderMain();
+</script>
+</body>
+</html>
